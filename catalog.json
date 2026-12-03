@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "updated": "2026-11-17",
-  "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
+  "updated": "2026-12-03",
+  "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow; a tool's instead is its no-buy option. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
   "items": [
     {
       "id": "lbt-tesla-kit",
@@ -63,7 +63,17 @@
       "kind": "power",
       "places": ["room", "tv", "kitchen", "desk"],
       "status": "testing",
-      "summary": "Power for one 5V pixel zone. Check the strip's rated current and leave headroom.",
+      "summary": "A smaller 5V pixel zone (up to about 130 pixels at full white), or a bigger one with Max brightness lowered.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "psu-5v-10a",
+      "name": "5V 10A power adapter",
+      "kind": "power",
+      "places": ["room", "tv", "kitchen", "desk"],
+      "status": "testing",
+      "summary": "One 5V pixel zone up to about 165 pixels at full white. 5.5×2.1 mm plug, ETL or UL listed.",
       "amazon": null,
       "store": null
     },
@@ -79,11 +89,21 @@
     },
     {
       "id": "alu-channel",
-      "name": "Aluminum LED channel with diffuser",
+      "name": "Aluminum LED channel with diffuser (flat)",
       "kind": "mounting",
       "places": ["room", "tv", "kitchen", "desk", "shelf"],
       "status": "testing",
       "summary": "Hides the dots, spreads the light evenly and helps the strip stay cool.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "alu-channel-45",
+      "name": "Aluminum LED channel with diffuser (45°)",
+      "kind": "mounting",
+      "places": ["room", "tv", "kitchen", "shelf"],
+      "status": "testing",
+      "summary": "Angled channel to wash a wall from under a soffit, shelf or cabinet.",
       "amazon": null,
       "store": null
     },
@@ -104,6 +124,36 @@
       "places": ["room", "tv", "kitchen", "desk", "speakers", "shelf"],
       "status": "testing",
       "summary": "Joins strip sections and extends leads to the controller.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "strip-wire-clip-3pin",
+      "name": "3-pin 10 mm strip-to-wire clips",
+      "kind": "wiring",
+      "places": ["room", "tv", "kitchen", "desk", "shelf"],
+      "status": "testing",
+      "summary": "No-solder lead for a strip cut from the middle of a reel.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "dc-ext-18awg",
+      "name": "18 AWG DC extension cable (5.5×2.1 mm)",
+      "kind": "wiring",
+      "places": ["room", "tv", "kitchen", "desk"],
+      "status": "testing",
+      "summary": "Longer 5V power runs without a dim far end (thin extensions drop too much).",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "usb-extension",
+      "name": "USB extension cable",
+      "kind": "wiring",
+      "places": ["tv", "desk", "shelf"],
+      "status": "testing",
+      "summary": "Reaches a USB controller (SP620E) to a charger so the data wire stays short.",
       "amazon": null,
       "store": null
     },
@@ -144,6 +194,50 @@
       "places": ["car"],
       "status": "tested",
       "summary": "Door clips are meant to be replaced when a panel comes off; have spares before you start.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "soldering-kit",
+      "name": "Soldering iron kit (about 30W) with rosin-core solder and heat shrink",
+      "kind": "tool",
+      "places": ["room", "tv", "kitchen", "desk", "shelf"],
+      "status": "testing",
+      "summary": "Leads on middle-cut strips; data joints that must last.",
+      "instead": "strip-to-wire clips to start; tape for heat shrink",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "fine-hacksaw",
+      "name": "Fine hacksaw with a 24–32 TPI bi-metal blade",
+      "kind": "tool",
+      "places": ["room", "tv", "kitchen", "desk", "shelf"],
+      "status": "testing",
+      "summary": "Clean cuts in channel and diffuser.",
+      "instead": "a junior hacksaw with a fine blade",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "miter-box",
+      "name": "Small miter box (fits a junior hacksaw)",
+      "kind": "tool",
+      "places": ["room", "tv", "kitchen", "desk", "shelf"],
+      "status": "testing",
+      "summary": "Square channel cuts so seams meet.",
+      "instead": "a straight scrap of wood clamped on the cut line",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "deburr-tool",
+      "name": "Deburring tool",
+      "kind": "tool",
+      "places": ["room", "tv", "kitchen", "desk", "shelf"],
+      "status": "testing",
+      "summary": "Smooths cut channel ends.",
+      "instead": "a file or fine sandpaper",
       "amazon": null,
       "store": null
     },
