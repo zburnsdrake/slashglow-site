@@ -90,6 +90,18 @@
     return L.join('\n');
   }
 
+  // A community share packed the same way (#s=...): returns the share file's JSON, or null
+  async function unpackShare(str) {
+    if (typeof str !== 'string' || str.length > 8000 || !/^[01][A-Za-z0-9_-]+$/.test(str)) return null;
+    try {
+      let bytes = unb64u(str.slice(1));
+      if (str[0] === '1') bytes = await pipe(bytes, new DecompressionStream('deflate-raw'));
+      if (bytes.length > 60000) return null;
+      const j = JSON.parse(new TextDecoder().decode(bytes));
+      return j && j.glowShare >= 2 && Array.isArray(j.items) && j.items.length ? j : null;
+    } catch (e) { return null; }
+  }
+  const shareIntent = packed => `intent://share?s=${packed}#Intent;scheme=glowplan;package=com.orxstrategy.glow;S.browser_fallback_url=${encodeURIComponent('https://slashglow.com/index.html#beta')};end`;
   const link = packed => `https://slashglow.com/open#p=${packed}`;
   const intent = packed => `intent://plan?p=${packed}#Intent;scheme=glowplan;package=com.orxstrategy.glow;S.browser_fallback_url=${encodeURIComponent('https://slashglow.com/index.html#beta')};end`;
 
@@ -106,5 +118,5 @@
     return svg;
   }
 
-  window.GlowPlanLink = { pack, unpack, text, link, intent, qrSVG, stepsList, fmtMins, MAX };
+  window.GlowPlanLink = { pack, unpack, unpackShare, shareIntent, text, link, intent, qrSVG, stepsList, fmtMins, MAX };
 })();
