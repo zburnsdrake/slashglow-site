@@ -31,13 +31,17 @@ const need = ['normalizePattern', 'normPedals', 'normMovie'];
 const fns = Object.fromEntries(need.map(n => [n, vm.runInContext(`typeof ${n} === 'function' ? ${n} : null`, ctx)]));
 for (const n of need) if (!fns[n]) { console.error(`Couldn't load the app's ${n} from ${APP}. Is the app repo next to this one?`); process.exit(2); }
 const PEDALS = vm.runInContext('PEDAL_ORDER', ctx);
+const FORMATS = new Set(Object.keys(vm.runInContext('PROTOCOLS', ctx)));
 const MODEL_KEYS = new Set(vm.runInContext('MODELS', ctx).map(m => m[0]).filter(k => k !== 'auto' && k !== 'custom').concat('other'));
 // The setup a share was made on: zone count and controller models only (the app never sends names)
 function cleanGear(g) {
   if (!g || typeof g !== 'object') return null;
   const zones = parseInt(g.zones, 10);
   const controllers = (Array.isArray(g.controllers) ? g.controllers : []).filter(c => c && MODEL_KEYS.has(c.model))
-    .map(c => ({ model: c.model, n: Math.max(1, Math.min(24, parseInt(c.n, 10) || 1)) })).slice(0, 12);
+    .map(c => ({ model: c.model, n: Math.max(1, Math.min(24, parseInt(c.n, 10) || 1)),
+      // untested controllers: a vendor family code only (no unit ID) and the format /Glow drives it with
+      ...(c.model === 'other' && typeof c.family === 'string' && /^[A-Z][A-Z0-9]{1,11}(-[A-Z0-9]{1,4})?$/.test(c.family) && /[0-9-]/.test(c.family) ? { family: c.family } : {}),
+      ...(c.model === 'other' && FORMATS.has(c.format) ? { format: c.format } : {}) })).slice(0, 12);
   return zones >= 1 && zones <= 24 && controllers.length ? { zones, controllers } : null;
 }
 
@@ -82,7 +86,7 @@ for (const path of process.argv.slice(2)) {
     const out = { glowShare: 2, made: /^\d{4}-\d{2}-\d{2}$/.test(f.made) ? f.made : new Date().toISOString().slice(0, 10), ...(place ? { place } : {}), ...(gear ? { gear } : {}), items };
     const outName = basename(path).replace(/[^A-Za-z0-9._-]/g, '_').replace(/\.json$/i, '') + '.json';
     writeFileSync(join('checked', outName), JSON.stringify(out, null, 1));
-    report.push(`  OK: ${items.length} item(s)${place ? ` · place: ${place}` : ' · no place tag'}${gear ? ` · setup: ${gear.zones} zones, ${gear.controllers.map(c => `${c.n}× ${c.model}`).join(', ')}` : ''} → checked/${outName}`);
+    report.push(`  OK: ${items.length} item(s)${place ? ` · place: ${place}` : ' · no place tag'}${gear ? ` · setup: ${gear.zones} zones, ${gear.controllers.map(c => `${c.n}× ${c.model === 'other' ? `other (${c.family || 'no family'}${c.format ? ', format ' + c.format : ''}) ← testing queue` : c.model}`).join(', ')}` : ''} → checked/${outName}`);
     for (const it of items) report.push(`   - ${it.kind}: ${it.name}${it.pro.length ? `  [Pro: ${it.pro.join(', ')}]` : ''}`);
     if (skipped.length) report.push(`  Skipped ${skipped.length}: ${skipped.join(', ')}`);
     const dropped = JSON.stringify(list).length - JSON.stringify(items.map(i => ({ kind: i.kind, item: i.item }))).length;
