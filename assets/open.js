@@ -22,7 +22,7 @@
   const ul = (t, a) => { if (!a.length) return; head(t); const u = el('ul'); a.forEach(x => u.appendChild(el('li', null, x))); box.appendChild(u); };
   ul('You’ll also need', plan.need);
   if (plan.mock) { head('Mock it up first'); box.appendChild(el('p', 'mock', plan.mock)); }
-  if (plan.steps.length) { head('Steps'); const ol = el('ol'); plan.steps.forEach(s => { const li = el('li', null, s.do); if (s.check) li.appendChild(el('div', 'check', 'Check: ' + s.check)); ol.appendChild(li); }); box.appendChild(ol); }
+  if (plan.steps.length) { head('Steps'); box.appendChild(PL.stepsList(plan.steps, el)); }
   ul('Zones in /Glow', plan.zones);
   if (plan.budget) box.appendChild(el('p', 'budget', 'Rough budget (an estimate): ' + plan.budget));
   $('openApp').href = PL.intent(packed);

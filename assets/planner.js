@@ -110,9 +110,7 @@
     if (plan.mock) { box.appendChild(el('p', 'label sub', 'Mock it up first')); box.appendChild(el('p', 'mock', plan.mock)); }
     if (plan.steps?.length) {
       box.appendChild(el('p', 'label sub', 'Steps'));
-      const ol = el('ol');
-      plan.steps.forEach(st => { const li = el('li', null, typeof st === 'string' ? st : st.do); if (st.check) { const c = el('div', 'check', 'Check: ' + st.check); li.appendChild(c); } ol.appendChild(li); });
-      box.appendChild(ol);
+      box.appendChild(window.GlowPlanLink.stepsList(plan.steps, el));
     }
     if (plan.zones?.length) {
       box.appendChild(el('p', 'label sub', 'Zones in /Glow'));

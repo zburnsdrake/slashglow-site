@@ -31,6 +31,15 @@ const need = ['normalizePattern', 'normPedals', 'normMovie'];
 const fns = Object.fromEntries(need.map(n => [n, vm.runInContext(`typeof ${n} === 'function' ? ${n} : null`, ctx)]));
 for (const n of need) if (!fns[n]) { console.error(`Couldn't load the app's ${n} from ${APP}. Is the app repo next to this one?`); process.exit(2); }
 const PEDALS = vm.runInContext('PEDAL_ORDER', ctx);
+const MODEL_KEYS = new Set(vm.runInContext('MODELS', ctx).map(m => m[0]).filter(k => k !== 'auto' && k !== 'custom').concat('other'));
+// The setup a share was made on: zone count and controller models only (the app never sends names)
+function cleanGear(g) {
+  if (!g || typeof g !== 'object') return null;
+  const zones = parseInt(g.zones, 10);
+  const controllers = (Array.isArray(g.controllers) ? g.controllers : []).filter(c => c && MODEL_KEYS.has(c.model))
+    .map(c => ({ model: c.model, n: Math.max(1, Math.min(24, parseInt(c.n, 10) || 1)) })).slice(0, 12);
+  return zones >= 1 && zones <= 24 && controllers.length ? { zones, controllers } : null;
+}
 
 const cleanText = (s, max) => String(s ?? '').normalize('NFKC').replace(/[^\p{L}\p{N} .,'’&()+:!?#\/-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, max);
 function cleanItem(it) {
@@ -69,10 +78,11 @@ for (const path of process.argv.slice(2)) {
     for (const it of list) { const c = cleanItem(it); c.error ? skipped.push(c.error) : items.push({ ...c, pro: Array.isArray(it.pro) ? it.pro.map(x => cleanText(x, 30)).filter(Boolean).slice(0, 4) : [] }); }
     if (!items.length) throw new Error('no usable items' + (skipped.length ? `: ${skipped.join(', ')}` : ''));
     const place = PLACES.includes(f.place) ? f.place : null;
-    const out = { glowShare: 2, made: /^\d{4}-\d{2}-\d{2}$/.test(f.made) ? f.made : new Date().toISOString().slice(0, 10), ...(place ? { place } : {}), items };
+    const gear = cleanGear(f.gear);
+    const out = { glowShare: 2, made: /^\d{4}-\d{2}-\d{2}$/.test(f.made) ? f.made : new Date().toISOString().slice(0, 10), ...(place ? { place } : {}), ...(gear ? { gear } : {}), items };
     const outName = basename(path).replace(/[^A-Za-z0-9._-]/g, '_').replace(/\.json$/i, '') + '.json';
     writeFileSync(join('checked', outName), JSON.stringify(out, null, 1));
-    report.push(`  OK: ${items.length} item(s)${place ? ` · place: ${place}` : ' · no place tag'} → checked/${outName}`);
+    report.push(`  OK: ${items.length} item(s)${place ? ` · place: ${place}` : ' · no place tag'}${gear ? ` · setup: ${gear.zones} zones, ${gear.controllers.map(c => `${c.n}× ${c.model}`).join(', ')}` : ''} → checked/${outName}`);
     for (const it of items) report.push(`   - ${it.kind}: ${it.name}${it.pro.length ? `  [Pro: ${it.pro.join(', ')}]` : ''}`);
     if (skipped.length) report.push(`  Skipped ${skipped.length}: ${skipped.join(', ')}`);
     const dropped = JSON.stringify(list).length - JSON.stringify(items.map(i => ({ kind: i.kind, item: i.item }))).length;
