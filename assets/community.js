@@ -18,7 +18,7 @@ renderVals(){
   // Controller models as the app names them, and which catalog controllers each covers
   const MODEL = { 'LEDDMX':['LEDDMX-00 / 01 / 03',/^LEDDMX-0[013]/], 'LEDDMX-S':['LEDDMX-02 / 04',/^LEDDMX-0[24]/], 'LEDCAR-00':['LEDCAR-00',/^LEDCAR/], 'LEDCAR-01':['LEDCAR-01',/^LEDCAR/],
     'LEDCAR-02':['LEDCAR-02',/^LEDCAR/], 'LEDBLE':['LEDBLE',/^LEDBLE/], 'LEDLIGHT':['LEDLIGHT / LEDSTAGE',/^LED(LIGHT|STAGE)/], 'ELK-BLEDOM':['ELK-BLEDOM',/^(ELK|MELK)-BLEDOM/],
-    'ELK-BLEDOB':['ELK-BLEDOB',/^ELK-BLEDOB/], 'SP110E':['SP110E',/^SP110E$/], 'SP61x':['SP611E / SP617E / SP620E / SP621E',/^SP6(11|17|20|21)E$/], 'SP6xx':['SP63xE / SP64xE',/^SP6[34]\dE$/] };
+    'ELK-BLEDOB':['ELK-BLEDOB',/^ELK-BLEDOB/], 'SP110E':['SP110E',/^SP110E$/], 'SP61x':['SP611E / SP617E / SP620E / SP621E',/^SP6(11|17|20|21)E$/], 'SP6xx':['SP63xE / SP64xE',/^SP6[34]\dE$/], 'IOTBT':['IOTBT (Aurelux)',/^IOTBT/] };
   const starter = '/Glow starter';
   const STARTERS = [
     {name:'Flame Top', kind:'Look', loc:'bar', pro:true, desc:'A slow ember drift that flares with the music.', c:['#ff5a14','#ffb03a','#ff5a14']},
