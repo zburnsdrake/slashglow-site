@@ -30,7 +30,7 @@
       "name": "SP110E Bluetooth pixel controller",
       "kind": "controller",
       "places": ["tv", "desk", "room"],
-      "status": "testing",
+      "status": "tested",
       "controller": "SP110E",
       "summary": "Small, low-cost controller for one addressable strip, good behind a TV or desk.",
       "amazon": null,
