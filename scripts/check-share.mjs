@@ -40,7 +40,7 @@ function cleanGear(g) {
   const controllers = (Array.isArray(g.controllers) ? g.controllers : []).filter(c => c && MODEL_KEYS.has(c.model))
     .map(c => ({ model: c.model, n: Math.max(1, Math.min(24, parseInt(c.n, 10) || 1)),
       // untested controllers: a vendor family code only (no unit ID) and the format /Glow drives it with
-      ...(c.model === 'other' && typeof c.family === 'string' && /^[A-Z][A-Z0-9]{1,11}(-[A-Z0-9]{1,4})?$/.test(c.family) && /[0-9-]/.test(c.family) ? { family: c.family } : {}),
+      ...(c.model === 'other' && typeof c.family === 'string' && /^[A-Z][A-Z0-9]{1,11}(-[A-Z0-9]{1,8})?$/.test(c.family) && /[0-9-]/.test(c.family) ? { family: c.family } : {}),
       ...(c.model === 'other' && FORMATS.has(c.format) ? { format: c.format } : {}) })).slice(0, 12);
   return zones >= 1 && zones <= 24 && controllers.length ? { zones, controllers } : null;
 }
