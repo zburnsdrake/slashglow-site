@@ -202,11 +202,11 @@
     },
     {
       "id": "soldering-kit",
-      "name": "Soldering iron kit (about 30W) with rosin-core solder and heat shrink",
+      "name": "Temperature-controlled soldering iron kit with rosin-core solder and heat shrink",
       "kind": "tool",
       "places": ["room", "tv", "kitchen", "desk", "shelf"],
       "status": "testing",
-      "summary": "Leads on middle-cut strips; data joints that must last.",
+      "summary": "Leads on middle-cut strips; data joints that must last. Temperature control keeps joints clean.",
       "instead": "strip-to-wire clips to start; tape for heat shrink",
       "amazon": null,
       "store": null
