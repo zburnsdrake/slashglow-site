@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five zones, one day of work, one week of evenings · /Glow builds</title>
+<meta name="description" content="A plain white media alcove lit in five zones (soffit wash, TV backlight, speaker halos, under-counter light) with addressable LEDs and /Glow: parts, lessons and the honest hours.">
+<link rel="canonical" href="https://slashglow.com/builds/media-center.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="/Glow: Light Studio">
+<meta property="og:title" content="Five zones, one day of work, one week of evenings">
+<meta property="og:description" content="A plain white media alcove lit in five zones (soffit wash, TV backlight, speaker halos, under-counter light) with addressable LEDs and /Glow: parts, lessons and the honest hours.">
+<meta property="og:url" content="https://slashglow.com/builds/media-center.html">
+<meta property="og:image" content="https://slashglow.com/assets/img/glow-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0d12;color:#e9ecf3;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:#8ea6ff}a:hover{color:#b8c6ff}
+article{max-width:720px;margin:0 auto;padding:24px 24px 64px}
+article h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-1px;margin:8px 0 14px;color:#f5f7fb}
+article h2{font-size:24px;letter-spacing:-.3px;margin:40px 0 8px;color:#f2f4f8}
+article p{color:#c3cada;margin:0 0 16px}
+.kicker{font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8ea6ff;margin:0}
+.meta{font-size:15px;color:#8b93a7!important}
+.shot{margin:26px 0}.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #2a3142}
+.ph{aspect-ratio:4/3;border-radius:16px;border:1px dashed #3a4360;background:#12151c;display:grid;place-items:center;color:#8b93a7;font-size:15px}
+.shot figcaption{font-size:14px;color:#8b93a7;margin-top:8px}
+.cta{margin-top:44px;background:#151922;border:1px solid #222838;border-radius:20px;padding:26px}
+.cta h2{margin-top:0}
+.btn{display:inline-block;background:#8ea6ff;color:#0b0d12!important;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:12px;margin:4px 8px 4px 0}
+.btn.ghost{background:#151922;color:#e9ecf3!important;border:1px solid #2a3142}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Five zones, one day of work, one week of evenings",
+ "description": "A plain white media alcove lit in five zones (soffit wash, TV backlight, speaker halos, under-counter light) with addressable LEDs and /Glow: parts, lessons and the honest hours.",
+ "url": "https://slashglow.com/builds/media-center.html",
+ "datePublished": "2026-12-09",
+ "author": {
+  "@type": "Person",
+  "name": "Zach",
+  "description": "Maker of /Glow"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "ORX Design",
+  "url": "https://slashglow.com/"
+ },
+ "about": [
+  "LED strip lighting",
+  "media center lighting",
+  "addressable LEDs",
+  "WS2812B",
+  "TV backlight"
+ ]
+}
+</script>
+</head>
+<body>
+<header style="max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="../index.html" style="text-decoration: none; display: flex; align-items: baseline; font-weight: 700; font-size: 30px; letter-spacing: -0.5px"><span style="color: #8ea6ff">/</span><span style="color: #f2f4f8">glow</span><span style="margin-left: 10px; font-size: 14px; font-weight: 600; color: #b7bfd1; letter-spacing: 0">builds</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="../index.html" style="color: #b7bfd1; text-decoration: none">/Glow</a>
+<a href="../community.html#builds" style="color: #b7bfd1; text-decoration: none">More builds</a>
+<a href="../plan.html" style="color: #b7bfd1; text-decoration: none">Plan your setup</a>
+<a href="../index.html#beta" style="background: #8ea6ff; color: #0b0d12; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 12px">Get /Glow</a>
+</nav>
+</header>
+<article>
+<p class="kicker">Build · Media center</p>
+<h1>Five zones, one day of work, one week of evenings</h1>
+<p class="meta">By Zach, who makes /Glow · December 2026 · 5 zones, 5 controllers, about 22–25 hours</p>
+<p>Our family room has a built-in alcove: white walls, a soffit, a counter over a row of drawers. It holds the TV, a pair of Wharfedale Diamond 12.1i speakers, and the rest of the media gear. It always looked fine, but never special, despite the hi-fi gear and careful cable routing. Once the new speakers went in, movie nights and listening sessions started sounding better than the room looked.</p>
+<p>A week ago I decided to light it properly. Not a single strip stuck behind the TV, but five zones that act as one scene: a cove wash from the alcove soffit, a backlight on the TV, a halo behind each speaker, and a grazing light under the counter. Every zone uses addressable LEDs, so color can move along the strip instead of the whole thing being one flat color. All of it runs from /Glow, the app I've been developing (with AI doing the coding) for exactly this kind of setup.</p>
+<figure class="shot" data-photo="1"><div class="ph">Photo 1 (coming)</div><figcaption>Before: the plain white alcove in daylight</figcaption></figure>
+<h2>Planning beats fixing</h2>
+<p>The most valuable part of the build happened before I touched a tool. Planning it out with my build assistant caught a string of mistakes that would each have cost me a return trip or a dead part: 4-pin connectors that don't fit 3-pin strips, 2A power adapters that would have browned out a 166-pixel run, a controller that turned out to be warm/cool white only, and an acid plumbing flux that would have slowly eaten my solder joints. Any one of those can kill a weekend's momentum. With so many controllers, strips, and tool options, there seemed to be a pitfall or dependency around every corner. That's why /Glow has a Build Buddy.</p>
+<h2>Cutting aluminum with a $10 miter box</h2>
+<p>The strips live in aluminum channels with frosted diffusers, which hide the individual dots and turn them into smooth light. I cut every channel with a hacksaw, a cheap miter box and a lot of painter's tape, laid out full | trimmed | full so the arrays are symmetrical and minimize non-factory seams. Then came an hour of deburring and sanding, and the realization that "clean enough to install" is the right bar.</p>
+<figure class="shot" data-photo="2"><div class="ph">Photo 2 (coming)</div><figcaption>Cutting: channels taped and marked in the miter box</figcaption></figure>
+<h2>My first solder joints</h2>
+<p>The speaker halos needed soldered leads, and I had never soldered electronics. I did the unfamiliar skill first, on the smallest and cheapest pieces. The first joint was perfect. By the third, my iron (no temperature control) had crept hot enough to make the solder runny and smoky, and I redid it twice. Both strips lit on the first test anyway, every pixel flowing cleanly through every corner. Lesson: a temperature-controlled iron is worth it, and if you don't have one, unplug it now and then to let it cool.</p>
+<figure class="shot" data-photo="3"><div class="ph">Photo 3 (coming)</div><figcaption>First solder: a speaker strip lighting up through both corners on the bench</figcaption></figure>
+<figure class="shot" data-photo="4"><div class="ph">Photo 4 (coming)</div><figcaption>Speaker halos: the first test with only the speakers lit</figcaption></figure>
+<h2>The controller that almost broke me</h2>
+<p>The counter controller lives in a drawer pocket. I stuck the strip down first, then discovered the lead had about half an inch of slack once it bent around the channel end and through the cabinet wall. More than an hour on my back, upside down, feeding untwisting stranded wire into screw terminals in a dark corner. It's invisible now and looks professional. The lesson cost me a lot of sweat and more than a few choice words: wire the controller before you stick the strip down. Bootlace ferrules would have stopped the untwisting, but may have broken the very restricted geometric puzzle I had left myself with.</p>
+<figure class="shot" data-photo="5"><div class="ph">Photo 5 (coming)</div><figcaption>Install detail: a channel and its controller</figcaption></figure>
+<h2>The payoff</h2>
+<p>I finished a little after 4am. I put /Glow on its Space Horror Movie mood, started Alien: Earth, and sat back. The room was dark and subdued, the lights barely breathing. Then the first screeching, skittering sound in the intro hit, and a bright cold white flash went across every zone at once. It felt like IMAX, from my couch.</p>
+<p>The next morning my son walked into the family room while /Glow was grooving to music. He stopped, mouth open, and took a good thirty seconds to process it, grinning like it was Christmas morning. That was the real payoff.</p>
+<figure class="shot" data-photo="6"><div class="ph">Photo 6 (coming)</div><figcaption>The Looks series: the same alcove in Sunset, Space Horror and more</figcaption></figure>
+<h2>The honest numbers</h2>
+<p>Here's what it actually took, spread across a week of evenings and late nights: 22–25 hours of hands-on time across five or six sessions, plus planning. A more relaxed build would spread the same work over a couple of weekends. The /Glow planner gives a time estimate and safe stopping points for each step, so you know what you're signing up for before you start, scaled up if it's your first build.</p>
+<h2>What's next</h2>
+<p>A desk build: smaller speakers, a monitor arm and a laptop arm, and a chance to test more controller families with /Glow.</p>
+<section class="cta">
+<h2>Planning your own?</h2>
+<p>Describe your room to the /Glow planner. It suggests where the lights go and which controllers, strips and power to get, using only gear /Glow has tested, with time estimates and safe stopping points for every step.</p>
+<a class="btn" href="../plan.html">Plan your setup</a><a class="btn ghost" href="../index.html#beta">Join the beta</a>
+<p style="margin:18px 0 0"><a href="../community.html#share-build">Built something? We'd love to hear about it.</a></p>
+</section>
+</article>
+<footer style="border-top: 1px solid #1d2230">
+<div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8b93a7">
+<p style="margin: 0"><span style="font-weight: 700; color: #e9ecf3"><span style="color: #8ea6ff">/</span>glow</span> · made by ORX Design · slashglow.com</p>
+<p style="margin: 0"><a href="../privacy.html" style="color: #8b93a7">Privacy</a> · /Glow is independent and not affiliated with any light, controller or speaker brand.</p>
+</div>
+</footer>
+<script src="../assets/menu.js?v=2" defer></script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dede2374cf59470e98cf7588ff25a8d3"}'></script>
+</body>
+</html>
