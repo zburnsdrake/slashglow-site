@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": "2026-12-03",
+  "updated": "2026-12-09",
   "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow; a tool's instead is its no-buy option. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
   "items": [
     {
@@ -11,6 +11,17 @@
       "status": "tested",
       "controller": "LEDCAR",
       "summary": "Fiber ambient kit for Tesla Model 3/Y with a Bluetooth controller /Glow drives directly. The kit /Glow was born on.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "iotbt-string",
+      "name": "IOTBT smart light string (Aurelux and other Zengge apps)",
+      "kind": "controller",
+      "places": ["room"],
+      "status": "tested",
+      "controller": "IOTBT",
+      "summary": "Holiday light string with its own Bluetooth controller built in, about 200 bulbs that /Glow drives as one zone. Tested on a Christmas tree.",
       "amazon": null,
       "store": null
     },
