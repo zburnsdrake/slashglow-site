@@ -5,7 +5,8 @@
   const KIND = { kit: 'Car kits', controller: 'Controllers', strip: 'LED strips', power: 'Power', mounting: 'Mounting', wiring: 'Wiring', tool: 'Install tools', sound: 'Sound (not controlled by /Glow)' };
   const host = document.getElementById('gear');
   let c;
-  try { c = await (await fetch('catalog.json', { cache: 'no-cache' })).json(); } catch { host.textContent = 'Couldn’t load the gear list.'; return; }
+  try { c = await (await fetch('catalog.json', { cache: 'no-cache' })).json(); } catch { if (!host.children.length) host.textContent = 'Couldn’t load the gear list.'; return; }
+  host.textContent = '';   // the same list is already in the HTML (scripts/build-testing.mjs); redraw it from the live catalog
   for (const [k, title] of Object.entries(KIND)) {
     const items = c.items.filter(i => i.kind === k); if (!items.length) continue;
     const card = el('div', 'kind'); card.appendChild(el('h2', null, title));
