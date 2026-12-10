@@ -1,11 +1,53 @@
 # slashglow.com: notes for Claude
 
-- Brand rules: `BRAND.md`. Above all: **Inter is the only typeface. Never use Space Grotesk** (not in headings, the logo, mockups, images or the app).
-- Static site on GitHub Pages (custom domain slashglow.com via `CNAME`). Pages: index, cars, community, plan, open, testing, privacy, 404.
-- Sign-ups post to Google Forms (`GLOW_SITE` in `assets/site.js`); form questions come from `scripts/signup_fields.py`. Bump the `?v=` on `assets/site.js` links when it changes.
-- The planner Worker and its rules live in the **private** repo zburnsdrake/slashglow-planner (keep them out of this public repo). `catalog.json` and `planner.json` here are copies from it (planner.json holds only the `space` questions): edit them there, run its `scripts/sync.sh ../slashglow-site ../glow-lights`, then `node test/test.mjs` there.
-- Google accounts and browsers: ORX-owned accounts (the sign-up forms and their Apps Script project, the sign-ups sheet, Play Console, Cloudflare) are used only in Zach's **ORX Chrome profile**. Before acting in Chrome, check which profile/account the browser is signed in to; if it's another profile, stop and ask rather than working there. In Apps Script, confirm the function dropdown shows the function you mean before pressing Run.
-- Community submissions: share files sent to community@slashglow.com are checked with `node scripts/check-share.mjs <files>` (needs ../glow-lights). It never runs anything from a file; it re-builds each item through the app's own import rules and writes cleaned copies to `checked/`. Only cleaned copies go on the site; never commit `checked/` or the originals. To publish: `node scripts/publish-share.mjs checked/<file>.json [--credit "Name"]` (credit only when the person asked) writes one card per item to `community/` (index.json + one-item files) for the gallery on community.html; takedown: `--remove <id>`. Shares may carry `gear` (zone count, controller models, an untested controller's family code; never names); an `other` controller in the check report goes on the testing queue.
-- Never commit secrets (`.dev.vars`, keys). Worker secrets are set in Cloudflare (or `wrangler secret put` from the planner repo).
-- Search and AI visibility: every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is listed in `sitemap.xml` (bump `lastmod` when a page changes); open.html and 404 are `noindex`. The home page carries JSON-LD (Organization with `sameAs` = the official /Glow profiles, @slashglowstudio on Instagram, Threads, Pinterest, GitHub and YouTube, and @slashglow.com on Bluesky; add TikTok and X once they exist; WebSite; MobileApplication; no prices or ratings until Play Billing and real ratings exist; add the Play link at public launch). The tested-gear list in testing.html is written as plain HTML by `scripts/build-testing.mjs` (run by the planner's sync.sh) because crawlers don't run JavaScript. Name a controller family's stock app (e.g. SP110E / LED Hue) only once that family is Tested. Plan: "SEO + GEO pass" doc and the launch action list's "Search and AI visibility" section.
-- Icons on every page: `/favicon.ico` (16/32/48), `assets/favicon.svg`, `assets/apple-touch-icon.png` (180, opaque), all root-absolute so pages in folders (builds/) work; `assets/logo-512.png` is the schema logo.
+The public website for /Glow: Light Studio (the app lives in zburnsdrake/Glow-Smart-Controller; read its CLAUDE.md
+for the product, decisions and current state). Static HTML on GitHub Pages, custom domain slashglow.com (`CNAME`,
+DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on a branch when a change isn't ready.
+
+## Map
+- Pages: index, cars, community, plan, open, testing, privacy, 404 (`builds/` for build stories, see below).
+  Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
+- `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
+  holds the planner rules and the Cloudflare Worker for `/session`, `/chat`, `/ai`). Edit them there, run its
+  `scripts/sync.sh ../slashglow-site ../glow-lights`, then `node test/test.mjs` there. Never put planner rules here.
+- `scripts/build-testing.mjs` writes the tested-gear list into testing.html as plain HTML (sync.sh runs it).
+
+## Rules
+- Brand: `BRAND.md`. Above all: **Inter is the only typeface. Never use Space Grotesk** (headings, logo, mockups,
+  images, the app). "/Glow" in text; "/Glow: Light Studio" for the app name.
+- Copy is brand-neutral and honest: don't fake unbuilt features; name a controller family's stock app (e.g. SP110E /
+  LED Hue) only once that family is Tested; "replace X app" pages wait until it is.
+- Photos: no kids on camera, no TV screen content we don't own, no speaker/TV brand marks, no AI enhancement.
+- Analytics never on open.html; no tracking tags on Play or Google Groups links.
+- Sign-ups post to Google Forms (`GLOW_SITE` in `assets/site.js`); form questions come from
+  `scripts/signup_fields.py`. Bump the `?v=` on `assets/site.js` links when it changes.
+- Google accounts: ORX-owned accounts (sign-up forms and their Apps Script project, the sign-ups sheet, Play
+  Console, Cloudflare, Search Console) only in Zach's **ORX Chrome profile**; check the signed-in account first. In
+  Apps Script, confirm the function dropdown shows the function you mean before pressing Run.
+- Never commit secrets (`.dev.vars`, keys); Worker secrets are set in Cloudflare by Zach.
+- Git author here (public repo): `Zachary Drake <355550010+zburnsdrake@users.noreply.github.com>`.
+
+## Community shares and builds
+- Share files sent to community@slashglow.com: `node scripts/check-share.mjs <files>` (needs ../glow-lights) never
+  runs anything from a file; it rebuilds each item through the app's import rules and writes cleaned copies to
+  `checked/`. Only cleaned copies go on the site; never commit `checked/` or the originals. Publish with
+  `node scripts/publish-share.mjs checked/<file>.json [--credit "Name"]` (credit only when the person asked);
+  takedown `--remove <id>`. Shares may carry `gear` (zone count, controller models, an untested controller's family
+  code; never names); an `other` controller in the report goes on the testing queue.
+- Build stories ("We'd love to hear about your build!" on community.html) arrive by email with three yes/no answers:
+  OK to post, credit as, OK to use the lessons for the planner. Post only with a yes, strip location data from
+  photos, crop out faces and anything private, and turn lessons into planner rules in our own words only.
+- Branch `builds` (Dec 9) holds `builds/media-center.html`, the Builds section on community.html and the privacy
+  text for build stories. It merges once Zach's photos are in (resize, strip EXIF, fill the six photo slots).
+  CHECK before merging: rebase on main.
+
+## Search and AI visibility
+Every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is in
+`sitemap.xml` (bump `lastmod` when a page changes); open.html and 404 are `noindex`. The home page carries JSON-LD:
+Organization (with `sameAs` = the official profiles: @slashglowstudio on Instagram, Threads, Pinterest, GitHub,
+YouTube; @slashglow.com on Bluesky; add TikTok and X once they exist), WebSite and MobileApplication (no prices or
+ratings until Play Billing and real ratings exist; add the Play link at public launch). Icons on every page:
+`/favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`, root-absolute; `assets/logo-512.png` is the
+schema logo. Search Console and Bing are verified under Zach's ORX Google account; keep the GoDaddy TXT record. Plan:
+"SEO + GEO pass" doc (https://claude.ai/artifact/GMG5irZQsoZtSdaVD7GnEm) and the launch action list's "Search and
+AI visibility" section (https://claude.ai/artifact/MAL1Kkx1NTWkf34cyhsrV4).
