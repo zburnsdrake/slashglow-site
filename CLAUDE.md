@@ -38,8 +38,8 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   OK to post, credit as, OK to use the lessons for the planner. Post only with a yes, strip location data from
   photos, crop out faces and anything private, and turn lessons into planner rules in our own words only.
 - Branch `builds` (Dec 9) holds `builds/media-center.html`, the Builds section on community.html and the privacy
-  text for build stories. It merges once Zach's photos are in (resize, strip EXIF, fill the six photo slots).
-  CHECK before merging: rebase on main.
+  text for build stories, rebased on main (Dec 10). It merges once Zach's photos are in (resize, strip EXIF, fill
+  the six photo slots); rebase again first if main has moved.
 
 ## Search and AI visibility
 Every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is in
