@@ -5,7 +5,9 @@ for the product, decisions and current state). Static HTML on GitHub Pages, cust
 DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on a branch when a change isn't ready.
 
 ## Map
-- Pages: index, cars, community, plan, open, testing, privacy, 404 (`builds/` for build stories, see below).
+- Pages: index, cars, community, plan, open, testing, privacy, 404 (`builds/` for build stories, see below), and
+  capture (controller capture helper, `noindex`, not in the nav or sitemap; the app links to it for untested
+  controllers with `?name=<model>&kind=car|rgb|pixel|string`; script `assets/capture.js`, stores only in the browser).
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
 - `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
   holds the planner rules and the Cloudflare Worker for `/session`, `/chat`, `/ai`). Edit them there, run its
@@ -43,7 +45,7 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
 
 ## Search and AI visibility
 Every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is in
-`sitemap.xml` (bump `lastmod` when a page changes); open.html and 404 are `noindex`. The home page carries JSON-LD:
+`sitemap.xml` (bump `lastmod` when a page changes); open.html, capture.html and 404 are `noindex`. The home page carries JSON-LD:
 Organization (with `sameAs` = the official profiles: @slashglowstudio on Instagram, Threads, Pinterest, GitHub,
 YouTube; @slashglow.com on Bluesky; add TikTok and X once they exist), WebSite and MobileApplication (no prices or
 ratings until Play Billing and real ratings exist; add the Play link at public launch). Icons on every page:

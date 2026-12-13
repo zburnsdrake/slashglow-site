@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller capture · /Glow: Light Studio</title>
+<meta name="description" content="Help /Glow learn a new light controller: a timed script for recording its own app's Bluetooth traffic.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--deep:#0f121a;--card:#151922;--line:#2a3142;--acc:#8ea6ff;--head:#f5f7fb;--ink:#e9ecf3;--sub:#b7bfd1;--fine:#8b93a7;--ok:#7fd8a6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1,h2{color:var(--head);line-height:1.1;margin:0}
+h2{font-size:22px;margin:36px 0 12px}
+p{margin:0 0 10px}.sub{color:var(--sub)}.fine{color:var(--fine);font-size:14px}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#0b0d12;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input,select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.mark{font-weight:700;font-size:20px;letter-spacing:-.5px;color:#f2f4f8}.mark b{color:var(--acc)}
+.top h1{font-size:clamp(30px,6vw,44px);letter-spacing:-.5px;width:100%}
+</style>
+<header class="top"><a class="mark" href="/" style="text-decoration:none"><b>/</b>glow</a><h1>Controller capture</h1></header>
+<p class="sub">Record how a light controller's own app talks to it, so /Glow can learn the controller. You do each action in that app; this page times the steps and writes the list that goes with your Bluetooth log.</p>
+<p class="fine">Nothing on this page goes online. Your answers stay in this browser.</p>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+label span{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+</style>
+<h2>1. The controller</h2>
+<div class="grid">
+  <label><span>Name it shows in Bluetooth or its app</span><input id="dName" placeholder="e.g. SP630E"></label>
+  <label><span>Its own app</span><input id="dApp" placeholder="e.g. BanlanX"></label>
+  <label><span>What it lights</span><select id="dKind">
+    <option value="car">Car ambient kit</option>
+    <option value="rgb">Strip or bulb, one color at a time</option>
+    <option value="pixel">Strip with its own color per LED</option>
+    <option value="string">Light string (groups or bulbs)</option>
+  </select></label>
+  <label><span>LEDs, bulbs or zones, if you know</span><input id="dCount" placeholder="e.g. 200 bulbs, 25 groups"></label>
+</div>
+
+<style>
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--acc)}
+.checks small{display:block;color:var(--fine);font-size:14px}
+</style>
+<h2>2. Before you start</h2>
+<ul class="checks" id="setup"></ul>
+
+<style>
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:4px}
+.bar{height:6px;background:var(--deep);border-radius:6px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.num{color:var(--sub);font-size:14px}
+.now{font-size:clamp(22px,4.5vw,30px);font-weight:600;color:var(--head);line-height:1.2;margin:4px 0 14px}
+.hint{color:var(--sub);font-size:15px;margin:-6px 0 14px}
+.wait{font-size:15px;color:var(--acc);min-height:24px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row .pri{flex:1 1 160px}
+</style>
+<h2>3. Record</h2>
+<p class="sub">Do each step in the controller's app, then tap Done: that stamps the time, and the timer starts at the first one. Wait for the 10-second count before the next step, because the gaps are how each action is found in the log. Did something that isn't listed? Type it in the note and tap Log it.</p>
+<section class="stage" aria-live="polite">
+  <div class="bar"><i id="bar"></i></div>
+  <div class="num"><span id="num"></span> <span id="clock" style="float:right;color:var(--ok)"></span></div>
+  <div class="now" id="now"></div>
+  <div class="hint" id="hint"></div>
+  <input id="note" placeholder="Note (optional): which group, effect number, what happened">
+  <div class="row">
+    <button class="pri" id="done">Done</button>
+    <button id="skip">Can't do this</button>
+    <button id="back">Back</button>
+  </div>
+  <div class="row"><button id="extra">Log it: something not on the list</button></div>
+  <div class="wait" id="wait"></div>
+</section>
+
+<style>
+.log{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;font-size:15px}
+.log li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.log time{color:var(--ok);font-variant-numeric:tabular-nums}.log .sk{color:var(--fine)}
+.log em{color:var(--sub);font-style:normal;display:block;font-size:14px}
+</style>
+<ul class="log" id="log"></ul>
+
+<h2>4. Send it</h2>
+<ul class="checks" id="wrap"></ul>
+
+<style>
+pre{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);max-height:420px;overflow:auto}
+.reset{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+<p class="sub" style="margin-top:16px">Your step list, to paste into the email with the log. <a id="mail" href="mailto:community@slashglow.com" style="color:var(--acc)">Email community@slashglow.com</a></p>
+<pre id="out"></pre>
+<div class="row"><button class="pri" id="copy">Copy step list</button><span class="fine" id="copied" style="align-self:center"></span></div>
+<div class="reset"><button id="reset">Start a new capture</button><span id="sure"></span></div>
+</main>
+
+<script src="/assets/capture.js?v=1"></script>
+</body>
+</html>
