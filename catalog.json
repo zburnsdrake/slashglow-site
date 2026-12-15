@@ -60,12 +60,12 @@
     },
     {
       "id": "elk-bledom",
-      "name": "ELK-BLEDOM Bluetooth RGB strip controller",
+      "name": "ELK-BLEDOM Bluetooth RGB strip controller (Lotus Lantern app)",
       "kind": "controller",
       "places": ["room", "desk", "shelf"],
-      "status": "testing",
+      "status": "tested",
       "controller": "ELK-BLEDOM",
-      "summary": "The common controller on budget RGB strips and neon rope: the whole strip shows one color at a time. In testing on a bed frame.",
+      "summary": "The common controller on budget RGB strips and neon rope: the whole strip shows one color at a time. Tested on a bed frame.",
       "amazon": null,
       "store": null
     },
