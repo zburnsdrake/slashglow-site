@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow; a tool's instead is its no-buy option. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
   "items": [
     {
@@ -55,6 +55,17 @@
       "status": "testing",
       "controller": "SP620E",
       "summary": "USB-powered controller for short strips: speakers, shelves, monitor backs.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "elk-bledom",
+      "name": "ELK-BLEDOM Bluetooth RGB strip controller",
+      "kind": "controller",
+      "places": ["room", "desk", "shelf"],
+      "status": "testing",
+      "controller": "ELK-BLEDOM",
+      "summary": "The common controller on budget RGB strips and neon rope: the whole strip shows one color at a time. In testing on a bed frame.",
       "amazon": null,
       "store": null
     },
