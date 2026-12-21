@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner totals · /Glow</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://slashglow-planner.zdrake.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d12;--card:#151922;--line:#222838;--line2:#2a3142;--text:#e9ecf3;--hi:#f5f7fb;--muted:#a3abbd;--dim:#6f7790;--accent:#8ea6ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.5px;text-decoration:none;color:#f2f4f8}.logo span{color:var(--accent)}
+h1{font-size:24px;margin:18px 0 6px;color:var(--hi)}h2{font-size:19px;margin:28px 0 10px;color:var(--hi)}h3{font-size:15px;margin:0 0 8px;color:var(--hi)}
+p{color:var(--muted);margin:0 0 12px}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input[type=password]{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 14px;font:inherit}
+button{background:var(--accent);color:var(--bg);border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:4px 0;border-top:1px solid var(--line)}tr:first-child td{border-top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:70px}
+tr.low td{color:var(--dim)}
+.tag{font-size:11px;color:var(--dim);margin-left:6px}
+.big{font-size:28px;font-weight:700;color:var(--hi)}
+.msg{color:#ffd27a}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="/"><span>/</span>glow</a>
+  <h1>Planner totals</h1>
+  <p>Monthly counts across everyone who used the website planner. They hold no text, names or anything about one visitor. Greyed numbers are under 20: fine to look at, not to publish.</p>
+  <form id="f" autocomplete="on">
+    <input class="sr" type="text" name="username" autocomplete="username" value="slashglow-stats" readonly tabindex="-1" aria-hidden="true">
+    <label class="sr" for="k">Stats key</label>
+    <input id="k" type="password" name="password" autocomplete="current-password" placeholder="Stats key" required>
+    <button type="submit">Show totals</button>
+    <button type="button" class="ghost" id="clear" hidden>Forget key</button>
+  </form>
+  <p id="msg" class="msg" role="status"></p>
+  <div id="out"></div>
+</div>
+<script src="assets/stats.js?v=1"></script>
+</body>
+</html>
