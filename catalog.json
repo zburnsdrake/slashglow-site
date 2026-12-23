@@ -75,7 +75,7 @@
       "kind": "strip",
       "places": ["room", "tv", "desk", "kitchen", "speakers", "shelf"],
       "status": "tested",
-      "summary": "Individually addressable pixels, so /Glow can run chases and per-pixel looks. Choose the length and density to fit the run. Tested as accent light: past about 3 m, cap power near 80% or feed both ends so white stays even.",
+      "summary": "Individually addressable pixels. /Glow lights the strip in one color at a time today, and BanlanX controllers can add their own moving effects during Music. Choose the length and density to fit the run. Tested as accent light: past about 3 m, cap power near 80% or feed both ends so white stays even.",
       "caveat": "As accent light. Past about 3 m, cap power near 80% or feed both ends, so white stays even.",
       "amazon": null,
       "store": null
