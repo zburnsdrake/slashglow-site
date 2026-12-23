@@ -12,7 +12,7 @@ for (const [k, title] of Object.entries(KIND)) {
   const checks = c.checklists?.[k] || [];
   out += `<div class="kind"><h2>${esc(title)}</h2>`;
   if (checks.length) out += `<p class="label">Checklist</p><ol>${checks.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
-  out += items.map(i => `<div class="gitem"><span>${esc(i.name)}</span><span class="badge ${i.status === 'tested' ? 'tested' : 'testing'}">${i.status === 'tested' ? 'Tested' : 'In testing'}</span></div>`).join('');
+  out += items.map(i => `<div class="gitem"><span>${esc(i.name)}${i.caveat ? `<br><span class="caveat">${esc(i.caveat)}</span>` : ''}</span><span class="badge ${i.status === 'tested' ? 'tested' : 'testing'}">${i.status === 'tested' ? 'Tested' : 'In testing'}</span></div>`).join('');
   out += '</div>\n';
 }
 const f = new URL('testing.html', dir), html = readFileSync(f, 'utf8');

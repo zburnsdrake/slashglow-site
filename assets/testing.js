@@ -12,7 +12,7 @@
     const card = el('div', 'kind'); card.appendChild(el('h2', null, title));
     const checks = c.checklists?.[k] || [];
     if (checks.length) { card.appendChild(el('p', 'label', 'Checklist')); const ol = el('ol'); checks.forEach(x => ol.appendChild(el('li', null, x))); card.appendChild(ol); }
-    items.forEach(i => { const r = el('div', 'gitem'); r.append(el('span', null, i.name), el('span', 'badge ' + i.status, i.status === 'tested' ? 'Tested' : 'In testing')); card.appendChild(r); });
+    items.forEach(i => { const r = el('div', 'gitem'); const nm = el('span', null, i.name); if (i.caveat) nm.append(el('br'), el('span', 'caveat', i.caveat)); r.append(nm, el('span', 'badge ' + i.status, i.status === 'tested' ? 'Tested' : 'In testing')); card.appendChild(r); });
     host.appendChild(card);
   }
 })();

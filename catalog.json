@@ -1,6 +1,6 @@
 {
   "v": 2,
-  "updated": "2026-12-14",
+  "updated": "2026-12-22",
   "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow; a tool's instead is its no-buy option. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
   "items": [
     {
@@ -74,8 +74,9 @@
       "name": "WS2812B 5V addressable LED strip",
       "kind": "strip",
       "places": ["room", "tv", "desk", "kitchen", "speakers", "shelf"],
-      "status": "testing",
-      "summary": "Individually addressable pixels, so /Glow can run chases and per-pixel looks. Choose the length and density to fit the run.",
+      "status": "tested",
+      "summary": "Individually addressable pixels, so /Glow can run chases and per-pixel looks. Choose the length and density to fit the run. Tested as accent light: past about 3 m, cap power near 80% or feed both ends so white stays even.",
+      "caveat": "As accent light. Past about 3 m, cap power near 80% or feed both ends, so white stays even.",
       "amazon": null,
       "store": null
     },
@@ -85,7 +86,7 @@
       "kind": "power",
       "amps": 8,
       "places": ["room", "tv", "kitchen", "desk"],
-      "status": "testing",
+      "status": "tested",
       "summary": "A smaller 5V pixel zone (up to about 130 pixels at full white), or a bigger one with whites capped in /Glow (Power and whites).",
       "amazon": null,
       "store": null
@@ -96,7 +97,7 @@
       "kind": "power",
       "amps": 10,
       "places": ["room", "tv", "kitchen", "desk"],
-      "status": "testing",
+      "status": "tested",
       "summary": "One 5V pixel zone up to about 165 pixels at full white. 5.5×2.1 mm plug, ETL or UL listed.",
       "amazon": null,
       "store": null
@@ -107,7 +108,7 @@
       "kind": "power",
       "amps": 2,
       "places": ["speakers", "desk", "shelf"],
-      "status": "testing",
+      "status": "tested",
       "summary": "Powers USB controllers like the SP620E with short strips.",
       "amazon": null,
       "store": null
@@ -118,7 +119,7 @@
       "kind": "mounting",
       "places": ["room", "tv", "kitchen", "desk", "shelf"],
       "status": "testing",
-      "summary": "Hides the dots, spreads the light evenly and helps the strip stay cool.",
+      "summary": "Hides the dots, spreads the light evenly and helps the strip stay cool. Smooth cut ends with a file or fine sandpaper.",
       "amazon": null,
       "store": null
     },
@@ -128,7 +129,7 @@
       "kind": "mounting",
       "places": ["room", "tv", "kitchen", "shelf"],
       "status": "testing",
-      "summary": "Angled channel to wash a wall from under a soffit, shelf or cabinet.",
+      "summary": "Angled channel to wash a wall from under a soffit, shelf or cabinet. Smooth cut ends with a file or fine sandpaper.",
       "amazon": null,
       "store": null
     },
@@ -252,17 +253,6 @@
       "status": "tested",
       "summary": "Square channel cuts so seams meet.",
       "instead": "a straight scrap of wood clamped on the cut line",
-      "amazon": null,
-      "store": null
-    },
-    {
-      "id": "deburr-tool",
-      "name": "Deburring tool",
-      "kind": "tool",
-      "places": ["room", "tv", "kitchen", "desk", "shelf"],
-      "status": "testing",
-      "summary": "Smooths cut channel ends.",
-      "instead": "a file or fine sandpaper",
       "amazon": null,
       "store": null
     },
