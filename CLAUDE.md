@@ -44,8 +44,9 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   OK to post, credit as, OK to use the lessons for the planner. Post only with a yes, strip location data from
   photos, crop out faces and anything private, and turn lessons into planner rules in our own words only.
 - Branch `refresh` (Dec 22) holds the site refresh and the build story from the old `builds` branch (`builds/media-center.html`, the
-  Builds section on community.html, the privacy text). It merges once Zach has approved it and his photos are in: six slots in the
-  story and two on media-center.html (`data-photo`). Resize them and strip EXIF first; merge main in again if it has moved.
+  Builds section on community.html, the privacy text). It merges once Zach has approved it and his photos are in. Still open (Dec 23): slot 6 in the
+  story (the Looks series) and both on media-center.html (`data-photo`); the rest are in `assets/img/build/`, cropped around TV content,
+  labels and faces. The story's "color can move along the wall" line needs stereo confirmed on his wall first (app build #300). Resize them and strip EXIF first; merge main in again if it has moved.
 
 ## Search and AI visibility
 Every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is in
