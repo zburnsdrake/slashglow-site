@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const dir = new URL('..', import.meta.url);
 const c = JSON.parse(readFileSync(new URL('catalog.json', dir), 'utf8'));
-const KIND = { kit: 'Car kits', controller: 'Controllers', strip: 'LED strips', power: 'Power', mounting: 'Mounting', wiring: 'Wiring', tool: 'Install tools', sound: 'Sound (not controlled by /Glow)' };
+const KIND = { kit: 'Car kits', controller: 'Controllers', strip: 'LED strips', power: 'Power', mounting: 'Mounting', wiring: 'Wiring', tool: 'Install tools', sound: 'Sound (not controlled by /Glow)', mic: 'Microphones (optional)' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 let out = '';
 for (const [k, title] of Object.entries(KIND)) {

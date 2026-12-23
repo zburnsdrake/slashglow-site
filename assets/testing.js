@@ -2,7 +2,7 @@
 (async () => {
   'use strict';
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const KIND = { kit: 'Car kits', controller: 'Controllers', strip: 'LED strips', power: 'Power', mounting: 'Mounting', wiring: 'Wiring', tool: 'Install tools', sound: 'Sound (not controlled by /Glow)' };
+  const KIND = { kit: 'Car kits', controller: 'Controllers', strip: 'LED strips', power: 'Power', mounting: 'Mounting', wiring: 'Wiring', tool: 'Install tools', sound: 'Sound (not controlled by /Glow)', mic: 'Microphones (optional)' };
   const host = document.getElementById('gear');
   let c;
   try { c = await (await fetch('catalog.json', { cache: 'no-cache' })).json(); } catch { if (!host.children.length) host.textContent = 'Couldn’t load the gear list.'; return; }
