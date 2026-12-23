@@ -22,6 +22,7 @@ p,li{color:#c3cada}
 table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
 td,th{border-top:1px solid #222838;padding:10px 8px;text-align:left;vertical-align:top;color:#c3cada}
 th{color:#f2f4f8}
+@media (max-width:640px){table,tbody,tr,td{display:block}tr:has(th){display:none}tr{border-top:1px solid #222838;padding:12px 0}td{border:0;padding:2px 0;overflow-wrap:anywhere}td:first-child{color:#f2f4f8;font-weight:600}td:nth-child(2)::before{content:"Sent: ";color:#8b93a7}td:nth-child(3)::before{content:"To: ";color:#8b93a7}}
 </style>
 <link rel="canonical" href="https://slashglow.com/privacy.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -32,7 +33,7 @@ th{color:#f2f4f8}
 <header><a class="logo" href="index.html"><span style="color:#8ea6ff">/</span><span style="color:#f2f4f8">glow</span></a><a href="index.html" style="color:#b7bfd1;text-decoration:none">Back to /Glow</a></header>
 <main class="wrap">
 <h1>Privacy policy</h1>
-<p class="muted">/Glow: Light Studio, the Android app and slashglow.com. Made by ORX Design (ORX Strategy LLC). Last updated December 22, 2026.</p>
+<p class="muted">/Glow: Light Studio, the Android app and slashglow.com. Made by ORX Design (ORX Strategy LLC). Last updated December 23, 2026.</p>
 
 <p><b>The short version:</b> /Glow runs on your phone. Your lights, music, looks and listening history stay there. /Glow has no accounts and no analytics, and sells nothing about you. A few features you choose to use send specific things to services you pick; each one is listed below.</p>
 
@@ -42,16 +43,16 @@ th{color:#f2f4f8}
 <li><b>Sound:</b> Music mode, Mood and Movie mode listen through the microphone. The sound is analyzed on the phone as it plays. It is never recorded, stored or sent anywhere.</li>
 <li><b>What's playing:</b> with <i>Follow your music app</i> on, Android lets /Glow see the song, artist, album and playing state of the music app on your phone, and the colors of its album art (worked out on the phone). /Glow also reads Pixel's Now Playing notification and no other app's notifications. Looks you pick are remembered per song, album or artist on the phone.</li>
 <li><b>Listening history you import:</b> files you choose (for example a Spotify or Last.fm export) are read and counted on the phone and not kept.</li>
-<li><b>Location:</b> only for features that need it (for example Speed glow), used on the phone and kept to roughly whole degrees where it is stored.</li>
+<li><b>Location:</b> only for features that need it. <b>Speed glow</b> reads your driving speed from GPS while it’s on and /Glow is running, including with the screen off (Android shows a notification then). It uses the speed right away to set brightness and never stores it. <b>Local sunset and sunrise</b> keeps your rough position on the phone, rounded to whole degrees (about 100 km).</li>
 <li><b>Logs:</b> the connection log stays on the phone and leaves out keys, controller addresses, song titles and locations. It goes somewhere only if you choose to send it.</li>
 </ul>
 
 <h2>What leaves your phone, and only when you use it</h2>
 <table>
 <tr><th>Feature</th><th>What is sent</th><th>To whom</th></tr>
-<tr><td>Plan my space (Pro)</td><td>Your planning messages, the place, zone and controller names in your setup, your “About this space” answers, and any photo you attach</td><td>/Glow’s server (a Cloudflare Worker), which adds the planner’s instructions and parts list and passes it to Google Gemini on a paid plan, so it isn’t used to train Google’s models. Nothing is logged or stored; the server only adds to the monthly totals described below (never your words, names or photos).</td></tr>
+<tr><td>Plan my space (Pro)</td><td>Your planning messages, the place, zone and controller names in your setup, your “About this space” answers, and any photo you attach</td><td>/Glow’s server (a Cloudflare Worker), which adds the planner’s instructions and parts list and passes it to Google Gemini on a paid plan, so it isn’t used to train Google’s models. Our server doesn’t log or store any of it; it only adds to the monthly totals described below (never your words, names or photos), and counts requests per network address each day to prevent abuse, as a scrambled code deleted after two days. Google keeps the messages and replies for up to 55 days, only to check for misuse, and then deletes them.</td></tr>
 <tr><td>Ask and other AI features (Pro)</td><td>Your question, the parts of your setup the answer needs (such as zone names), and any photo you attach</td><td>The AI provider you chose in Settings, with your own key. Their privacy policy applies.</td></tr>
-<tr><td>/Glow AI (beta testers, with an invite code)</td><td>The same as above</td><td>/Glow’s server (a Cloudflare Worker), which passes it to Google Gemini on a paid plan, so it isn’t used to train Google’s models. /Glow’s server doesn’t log or store it; your invite code is only counted, as a scrambled daily value, to apply the daily limit.</td></tr>
+<tr><td>/Glow AI (by subscription, or a beta invite code)</td><td>The same as above</td><td>/Glow’s server (a Cloudflare Worker), which passes it to Google Gemini on a paid plan, so it isn’t used to train Google’s models. /Glow’s server doesn’t log or store it. Google keeps the messages and replies for up to 55 days, only to check for misuse, and then deletes them. To know you’re a subscriber, the server gets your Google Play purchase token (a code for the purchase, with no name, email or payment details) and checks it with Google. It keeps only a scrambled copy, in memory for up to an hour, plus a scrambled daily count for the daily limit. Invite codes work the same way.</td></tr>
 <tr><td>Album mode (Pro, opt-in)</td><td>Album and artist names and the cover's colors, once per album. Never the song title, audio or cover image.</td><td>Your AI provider</td></tr>
 <tr><td>Importing listening history</td><td>Only the album and artist names of the albums you tick</td><td>Your AI provider</td></tr>
 <tr><td>Purchases</td><td>Handled by Google Play; /Glow never sees your payment details</td><td>Google</td></tr>
@@ -68,7 +69,7 @@ th{color:#f2f4f8}
 <h2>The website and its planner</h2>
 <ul>
 <li>slashglow.com is hosted on GitHub Pages and has no ads. It counts visits with Cloudflare Web Analytics, which sets no cookies and doesn’t track or fingerprint individual visitors: it sees which pages are viewed, roughly where visits come from, and how fast pages load. The page that opens shared looks and rigs, and the controller capture page, aren’t counted.</li>
-<li>The planner chat sends your messages to Google's Gemini through our server to get a reply. Your messages are not stored or logged by /Glow. The planner uses Gemini's paid tier, under which Google doesn't use what you type to improve its products. To keep the free planner from being abused, the server counts messages per browser and per network address each day; addresses are kept only as a scrambled code that changes daily, and counts are deleted after two days. A Cloudflare check confirms you're not a bot.</li>
+<li>The planner chat sends your messages to Google's Gemini through our server to get a reply. Your messages are not stored or logged by /Glow. Google keeps the messages and replies for up to 55 days, only to check for misuse, and then deletes them. The planner uses Gemini's paid tier, under which Google doesn't use what you type to improve its products. To keep the free planner from being abused, the server counts messages per browser and per network address each day; addresses are kept only as a scrambled code that changes daily, and counts are deleted after two days. A Cloudflare check confirms you're not a bot.</li>
 <li>To learn what people plan, the planner keeps running monthly totals across everyone: how many plans were made, which tested parts they include, the kinds of space those parts are for, the size of each plan in ranges (number of zones, steps and parts), and the answers picked in “About this space” (for example rent or own). Each plan only adds one to those totals. Nothing you type, no names you give your zones or rooms, and nothing that could tell one visitor from another is kept with them. Anything we publish from these totals needs at least 20 people behind it.</li>
 <li>Sign-up forms are run by the form service linked from the button, and what you enter there is used only to send you the beta invite or the iPhone news.</li>
 <li>Some parts links are affiliate links, labeled as paid links. /Glow may earn a commission if you buy; the store sets its own cookies under its own policy.</li>
@@ -81,7 +82,7 @@ th{color:#f2f4f8}
 <p>Every feature that sends something is off until you turn it on, and can be turned off in the app. Removing your AI key stops all AI requests. Uninstalling /Glow, or clearing its storage, deletes everything it kept on the phone.</p>
 
 <h2>Contact</h2>
-<p>Questions or requests: <a href="mailto:privacy@slashglow.com">privacy@slashglow.com</a></p>
+<p>Questions or requests: <a href="mailto:privacy@slashglow.com">privacy@slashglow.com</a>. The rules for using /Glow are in the <a href="terms.html">terms of use</a>.</p>
 <p class="muted">We'll update this page when /Glow changes what it handles, and change the date at the top.</p>
 </main>
 <!-- Cloudflare Web Analytics: no cookies, no personal data (see privacy.html). Not on open.html, whose link carries shared looks -->
