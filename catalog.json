@@ -1,7 +1,7 @@
 {
   "v": 2,
-  "updated": "2026-12-22",
-  "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow; a tool's instead is its no-buy option. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
+  "updated": "2026-12-23",
+  "note": "Parts /Glow recommends. status: tested = the testing checklist for its kind is complete (by /Glow, or by a beta tester who owns it); testing = bought and being checked now. The planner may only recommend items from this list. kind tool and sound items are not controlled by /Glow; a tool's instead is its no-buy option. kind mic items plug into the phone or tablet and are always optional: its own mic works. Add an ASIN (amazon) or a store link once the affiliate accounts exist; items without one show 'Link coming soon'.",
   "items": [
     {
       "id": "lbt-tesla-kit",
@@ -285,6 +285,27 @@
       "summary": "Passive speakers for the DAC and amp chain; leave room off the back wall. Not controlled by /Glow.",
       "amazon": null,
       "store": null
+    },
+    {
+      "id": "rode-wireless-micro",
+      "name": "RØDE Wireless Micro clip-on mics (USB-C receiver)",
+      "kind": "mic",
+      "places": ["tv", "room"],
+      "status": "testing",
+      "summary": "Optional; the phone's own mic runs every mode. Two clip-on mics, one by each speaker, so lights lean left and right with the stereo (Room mix).",
+      "caveat": "For left and right, set Split mode once in RØDE Central. A factory reset or firmware update turns it off.",
+      "amazon": null,
+      "store": null
+    },
+    {
+      "id": "mini-mic-pro-2",
+      "name": "Mini Mic Pro clip-on mics, 2-pack (USB-C receiver)",
+      "kind": "mic",
+      "places": ["car", "desk"],
+      "status": "testing",
+      "summary": "Optional, lower-cost clip-on mics that sit close to the music or your finger drumming. In a car, clip clear of airbags and controls, and set it up while parked. Left and right not confirmed.",
+      "amazon": null,
+      "store": null
     }
   ],
   "checklists": {
@@ -295,6 +316,7 @@
     "mounting": ["Holds in place for two weeks", "Comes off cleanly if it was meant to (renters)"],
     "wiring": ["Lights work through it at full white", "Still secure after two weeks"],
     "tool": ["Used on a real install", "Did the job without damaging trim or paint"],
-    "sound": ["Plays daily for two weeks", "No hum or buzz at normal volume", "Volume works from the TV remote, if the chain says so", "/Glow music mode reacts to it from the phone's mic"]
+    "sound": ["Plays daily for two weeks", "No hum or buzz at normal volume", "Volume works from the TV remote, if the chain says so", "/Glow music mode reacts to it from the phone's mic"],
+    "mic": ["Android sees it when it's plugged in, and /Glow switches to it", "Runs Music for 30 minutes without dropping out, screen off included", "Unplugged, /Glow goes back to the phone's mic; plugged in, it switches over again", "Quiet and loud songs both move the lights", "For left and right: each mic stays on its own side, even after a replug"]
   }
 }

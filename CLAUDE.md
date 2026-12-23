@@ -5,9 +5,13 @@ for the product, decisions and current state). Static HTML on GitHub Pages, cust
 DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on a branch when a change isn't ready.
 
 ## Map
-- Pages: index, cars, community, plan, open, testing, privacy, 404 (`builds/` for build stories, see below), and
+- Pages: index (short, three doors to the place pages), cars, media-center, holiday, community, plan, open, testing, privacy, 404 (`builds/` for build stories, see below), and
   capture (controller capture helper, `noindex`, not in the nav or sitemap; the app links to it for untested
   controllers with `?name=<model>&kind=car|rgb|pixel|string`; script `assets/capture.js`, stores only in the browser).
+  `assets/pages.css` styles the home sections, media-center and holiday; `wall.js` and `tree.js` draw their scenes (tree.js copies
+  the app's eight `STRING_PATTERNS`: keep them in step). All menus list the same five pages.
+  **Launch day:** paste the Play link (no tracking tags) into `GLOW_SITE.play` in `assets/site.js` and bump its `?v=`. Every
+  `data-cta` link becomes "Get it on Google Play", `data-prelaunch` parts disappear and `data-launch` parts show.
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
 - `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
   holds the planner rules and the Cloudflare Worker for `/session`, `/chat`, `/ai`). Edit them there, run its
@@ -39,9 +43,9 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
 - Build stories ("We'd love to hear about your build!" on community.html) arrive by email with three yes/no answers:
   OK to post, credit as, OK to use the lessons for the planner. Post only with a yes, strip location data from
   photos, crop out faces and anything private, and turn lessons into planner rules in our own words only.
-- Branch `builds` (Dec 9) holds `builds/media-center.html`, the Builds section on community.html and the privacy
-  text for build stories, rebased on main (Dec 10). It merges once Zach's photos are in (resize, strip EXIF, fill
-  the six photo slots); rebase again first if main has moved.
+- The site refresh, the build story and Zach's Dec 23 photos went live Dec 23 (`assets/img/wall/`, `assets/img/holiday/`, from the "Wed Blue hour 2"
+  folder). Kept out: the stockings and one ornament (family names), frames with people on the sofa, a reflection in the TV. For new photos: resize them
+  and strip EXIF first. The gear list has a Microphones group (`kind: mic`, always optional) since Dec 23.
 
 ## Search and AI visibility
 Every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is in

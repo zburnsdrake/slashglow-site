@@ -12,16 +12,28 @@ window.GLOW_SITE = {
             fields: { email: 'entry.2017772158', car: 'entry.989577901', kit: 'entry.1012979735' } },
   home:   { action: 'https://docs.google.com/forms/d/e/1FAIpQLSdDLaifOQYdX22TSP68Gu9bwEXi5tFeDNwtwFCxACHi2klYuQ/formResponse',
             fields: { email: 'entry.1944140057', what: 'entry.884339454', lights: 'entry.437712196', phone: 'entry.2056392084', heard: 'entry.1278988845' } },
+  // Launch day: paste the Google Play link here (no tracking tags) and push. Every data-cta button becomes "Get it on
+  // Google Play", data-prelaunch text disappears and data-launch text shows, on every page.
+  play: '',
   // Community subreddit, e.g. 'https://www.reddit.com/r/slashglow'. Empty = the button stays hidden.
   reddit: ''
 };
 const DONE = {
   beta: 'Thanks! Watch your inbox for the Google Play invite.',
   iphone: 'Thanks! We’ll email you when /Glow for iPhone is ready to test.',
-  home: 'Thanks! We’ll email you when the home beta opens.'
+  home: 'Thanks! We’ll email you your way in.'
 };
+// A link to a folded sign-up or question opens it
+const openHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = t && t.closest('details'); if(d){ d.open = true; d.scrollIntoView(); } };
+addEventListener('hashchange', openHash);
 document.addEventListener('DOMContentLoaded', () => {
   const S = window.GLOW_SITE;
+  openHash();
+  if(S.play){
+    for(const a of document.querySelectorAll('a[data-cta]')){ a.href = S.play; a.textContent = 'Get it on Google Play'; a.rel = 'noopener'; }
+    for(const e of document.querySelectorAll('[data-prelaunch]')) e.style.display = 'none';
+    for(const e of document.querySelectorAll('[data-launch]')) e.hidden = false;
+  }
   for(const f of document.querySelectorAll('form[data-form]')){
     const cfg = S[f.dataset.form] || {}, btn = f.querySelector('button[type=submit]'), msg = f.querySelector('[data-form-msg]');
     if(!cfg.action){ btn.disabled = true; btn.style.opacity = '0.55'; btn.style.cursor = 'default'; btn.textContent = 'Sign-ups open soon'; f.addEventListener('submit', e => e.preventDefault()); continue; }
