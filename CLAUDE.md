@@ -10,8 +10,10 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   controllers with `?name=<model>&kind=car|rgb|pixel|string`; script `assets/capture.js`, stores only in the browser).
   `assets/pages.css` styles the home sections, media-center and holiday; `wall.js` and `tree.js` draw their scenes (tree.js copies
   the app's eight `STRING_PATTERNS`: keep them in step). All menus list the same five pages.
-  **Launch day:** paste the Play link (no tracking tags) into `GLOW_SITE.play` in `assets/site.js` and bump its `?v=`. Every
-  `data-cta` link becomes "Get it on Google Play", `data-prelaunch` parts disappear and `data-launch` parts show.
+  **Open beta (Dec 24):** every button links straight to Google Play (`com.orxstrategy.glow`, no tracking tags); there is no Android sign-up any more.
+  **Launch day:** change "open beta" wording to launch wording (pills, cost answers, the "Try it" sections, `grep -n "open beta" *.html`) and add the
+  Play link to the JSON-LD. The beta offer is half off Pro only, for people who start during the open beta; the old "half price for life" is
+  for the first testers and must not come back on the site.
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
 - `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
   holds the planner rules and the Cloudflare Worker for `/session`, `/chat`, `/ai`). Edit them there, run its
@@ -25,7 +27,8 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   LED Hue) only once that family is Tested; "replace X app" pages wait until it is.
 - Photos: no kids on camera, no TV screen content we don't own, no speaker/TV brand marks, no AI enhancement.
 - Analytics never on open.html; no tracking tags on Play or Google Groups links.
-- Sign-ups post to Google Forms (`GLOW_SITE` in `assets/site.js`); form questions come from
+- Only the iPhone list still posts to a Google Form (`GLOW_SITE` in `assets/site.js`), with a hidden box and a 3-second rule against bots: up to
+  Dec 24 every one of the 27 sign-ups was a bot. Never email that sheet without reading it first. Form questions come from
   `scripts/signup_fields.py`. Bump the `?v=` on `assets/site.js` links when it changes.
 - Google accounts: ORX-owned accounts (sign-up forms and their Apps Script project, the sign-ups sheet, Play
   Console, Cloudflare, Search Console) only in Zach's **ORX Chrome profile**; check the signed-in account first. In
