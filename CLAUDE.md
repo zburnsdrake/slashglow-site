@@ -48,9 +48,9 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   photos, crop out faces and anything private, and turn lessons into planner rules in our own words only.
 - The site refresh, the build story and Zach's Dec 23 photos went live Dec 23 (`assets/img/wall/`, `assets/img/holiday/`, from the "Wed Blue hour 2"
   folder). Kept out: the stockings and one ornament (family names), frames with people on the sofa, a reflection in the TV. For new photos: resize them
-  and strip EXIF first. Dec 24 set (Autumn's phone, tripod, 1x): `wall/teal-*` and `wall/plain-*` line up exactly for the before-and-after slider
+  and strip EXIF first. Dec 24 set (Autumn's phone, tripod, 1x): `wall/violet-*` and `wall/room-*` line up exactly for the before-and-after slider
   (`.cmpbox` in pages.css + wall.js); `holiday/xmas-*` are the app's eight patterns from one spot. Teal and red are the built-in look Rainbow bursts.
-  Leave out the shots with the stocking garland lit (/Glow doesn't run it), and keep the wall photos at 1400 px or less so the speaker and TV badges can't be read. The gear list has a Microphones group (`kind: mic`, always optional) since Dec 23.
+  Leave out the shots with the stocking garland lit (/Glow doesn't run it), and paint out the speaker and TV badges and the console dock's artwork at full size first (they can be read even at 1000 px in the room-light shot); zoom in on every new photo before it goes up. The gear list has a Microphones group (`kind: mic`, always optional) since Dec 23.
 
 ## Search and AI visibility
 Every indexable page has a canonical link (the .html URLs the nav uses; home = https://slashglow.com/) and is in
