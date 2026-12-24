@@ -21,3 +21,5 @@
   chips.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); });
   pick('big');
 })();
+// The before and after photo: the slider moves the edge between the two
+document.querySelectorAll('.cmpbox').forEach(b => { const i = b.querySelector('input'); const set = () => b.style.setProperty('--x', i.value + '%'); i.addEventListener('input', set); set(); });
