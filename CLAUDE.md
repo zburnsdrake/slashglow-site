@@ -59,6 +59,7 @@ Organization (with `sameAs` = the official profiles: @slashglowstudio on Instagr
 YouTube; @slashglow.com on Bluesky; add TikTok and X once they exist), WebSite and MobileApplication (no prices or
 ratings until Play Billing and real ratings exist; add the Play link at public launch). Icons on every page:
 `/favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`, root-absolute; `assets/logo-512.png` is the
-schema logo. Search Console and Bing are verified under Zach's ORX Google account; keep the GoDaddy TXT record. Plan:
+schema logo. Search Console and Bing are verified under Zach's ORX Google account; keep the GoDaddy TXT record. Pinterest claims the site through the
+`p:domain_verify` tag on index.html (Dec 25): keep it. It isn't tracking; the separate "Pinterest tag" is, so don't add that one. Plan:
 "SEO + GEO pass" doc (https://claude.ai/artifact/GMG5irZQsoZtSdaVD7GnEm) and the launch action list's "Search and
 AI visibility" section (https://claude.ai/artifact/MAL1Kkx1NTWkf34cyhsrV4).
