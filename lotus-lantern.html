@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotus Lantern app not working? Try /Glow with your ELK-BLEDOM lights</title>
+<meta name="description" content="Your LED strip shows up as ELK-BLEDOM but Lotus Lantern won’t find it or keeps dropping it? Five quick checks, and another Android app that runs the same strip.">
+<meta property="og:title" content="Lotus Lantern app not working? Try /Glow with your ELK-BLEDOM lights">
+<meta property="og:description" content="Your LED strip shows up as ELK-BLEDOM but Lotus Lantern won’t find it or keeps dropping it? Five quick checks, and another Android app that runs the same strip.">
+<meta property="og:image" content="https://slashglow.com/assets/img/glow-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="/Glow: Light Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css?v=3">
+<style>
+body{margin:0;background:#0b0d12;color:#e9ecf3;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:#8ea6ff}a:hover{color:#b8c6ff}
+</style>
+<link rel="canonical" href="https://slashglow.com/lotus-lantern.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="/Glow: Light Studio">
+<meta property="og:url" content="https://slashglow.com/lotus-lantern.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header style="max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="text-decoration: none; display: flex; align-items: baseline; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.5px"><span style="color: #8ea6ff">/</span><span style="color: #f2f4f8">glow</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="media-center.html" style="color: #b7bfd1; text-decoration: none">TV walls &amp; rooms</a>
+<a href="cars.html" style="color: #b7bfd1; text-decoration: none">Cars &amp; trucks</a>
+<a href="holiday.html" style="color: #b7bfd1; text-decoration: none">Holiday lights</a>
+<a href="plan.html" style="color: #b7bfd1; text-decoration: none">Plan your setup</a>
+<a href="community.html" style="color: #b7bfd1; text-decoration: none">Community</a>
+<a href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener" style="background: #8ea6ff; color: #0b0d12; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 12px">Get the beta</a>
+</nav>
+</header>
+<style>
+.names{background:#10131a;border:1px solid #2a3142;border-radius:20px;padding:20px;display:grid;gap:10px}
+.names p{margin:0;font-size:14px;color:#8b93a7}
+.names div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#151922;border:1px solid #232a3a;border-radius:14px;padding:14px 16px}
+.names b{font:600 16px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#f2f4f8}
+.names small{display:block;font-size:13.5px;color:#8b93a7;margin-top:3px}
+.names .soon{font-size:12px;color:#d9b36c;border:1px solid #5d4c2a;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.fix{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:12px}
+.fix li{counter-increment:f;position:relative;background:#151922;border:1px solid #232a3a;border-radius:16px;padding:18px 20px 18px 62px;color:#a3abbd}
+.fix li::before{content:counter(f);position:absolute;left:18px;top:17px;width:28px;height:28px;border-radius:50%;background:#1f2740;color:#b8c6ff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
+.fix b{color:#f2f4f8}
+</style>
+<main class="pg">
+<section class="hero2" id="top">
+<div>
+<span class="pill">Open beta on Android · iPhone coming soon</span>
+<h1>Lotus Lantern not working? Your lights are probably fine.</h1>
+<p class="lead">If your strip shows up as ELK-BLEDOM, it isn’t locked to one app. Try the five checks below first. If the app is still the problem, /Glow runs the same strip.</p>
+<div class="btns"><a class="btn" href="#fix">Try the five checks</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener">Get /Glow on Google Play</a></div>
+</div>
+<div class="names" role="group" aria-label="Bluetooth names and whether /Glow runs them">
+<p>The Bluetooth name tells you what you have</p>
+<div><span><b>ELK-BLEDOM</b><small>Lotus Lantern</small></span><span class="ok">Tested</span></div>
+<div><span><b>MELK</b><small>Similar name, more than one kind</small></span><span class="soon">Not tested yet</span></div>
+<div><span><b>ELK-BLEDOB</b><small>duoCo Strip</small></span><span class="soon">Not tested yet</span></div>
+<p>“Tested” means we own one and it passed our whole checklist. “Not tested yet” means /Glow has commands for it, but we haven’t put one of our own through that checklist, so it may or may not work.</p>
+</div>
+</section>
+
+<section class="band" id="fix"><div class="in">
+<h2 class="big">Five checks before you switch apps.</h2>
+<p class="sub">These help whichever app you end up using.</p>
+<ol class="fix">
+<li><b>Force stop any other light app.</b> These strips take one connection at a time, and an app can hold it from the background. In Android: Settings, Apps, the app, Force stop.</li>
+<li><b>Check the other phones in the house.</b> If someone else’s phone set the lights up, it may still be connected. Turn its Bluetooth off for a minute.</li>
+<li><b>Don’t pair the strip in Android’s Bluetooth settings.</b> If it’s listed there, choose Forget. Light apps connect to it directly.</li>
+<li><b>Allow the permission it asks for.</b> On Android 12 and newer that’s Nearby devices. On older phones it’s Location, which Android needs before it will show any Bluetooth device.</li>
+<li><b>Cut the power for ten seconds.</b> Unplug the strip, plug it back in, then try again standing right beside it.</li>
+</ol>
+</div></section>
+
+<section class="in">
+<div class="two">
+<div><h2 class="big">Same strip, different app.</h2><p class="sub" style="margin:0">/Glow talks to the controller you already own. Nothing to buy and nothing to rewire.</p></div>
+<ul class="ticks">
+<li><b>It follows your music</b> through the phone’s microphone, from any speaker in the room. Nothing is recorded.</li>
+<li><b>More than one strip, more than one brand.</b> Each one becomes a zone, and a look can run across all of them.</li>
+<li><b>Schedules,</b> such as on at sunset and off at bedtime, while the phone or a spare Android tablet is in range.</li>
+<li><b>No account and no ads.</b></li>
+</ul>
+</div>
+<p style="margin:28px 0 0;color:#a3abbd;max-width:760px"><b style="color:#e9ecf3">What it can’t do:</b> an ELK-BLEDOM strip shows one color at a time along its whole length, so no app can make a rainbow run down it. That needs a pixel strip. /Glow also can’t bring back a strip that no longer lights from its own remote.</p>
+</section>
+
+<section class="band" id="setup"><div class="in">
+<h2 class="big">Switching takes about two minutes.</h2>
+<ol class="fix">
+<li><b>Force stop Lotus Lantern,</b> so it lets go of the strip.</li>
+<li><b>Open /Glow, go to Settings and tap Connect a controller.</b> Pick the name that starts with ELK or MELK.</li>
+<li><b>Tap a color to check it,</b> then press Music and play something.</li>
+</ol>
+</div></section>
+
+<section class="in" id="faq"><div class="faq">
+<h2 class="big">Questions</h2>
+<details class="fold"><summary>Will it run a strip that Lotus Lantern refuses?</summary><div class="body"><p>Often, but we can’t promise it. /Glow doesn’t check who made the strip. If yours understands the usual ELK-BLEDOM commands, it should run. Some copies use the same name with different insides, and those may not. The app is free, so trying it is the quickest way to find out.</p></div></details>
+<details class="fold"><summary>Can I go back to Lotus Lantern?</summary><div class="body"><p>Yes. /Glow doesn’t change any settings inside an ELK-BLEDOM strip. Force stop /Glow and open the other app.</p></div></details>
+<details class="fold"><summary>My lights have a different name.</summary><div class="body"><p>/Glow runs several other families too, such as SP110E, SP630E and LEDCAR. <a href="testing.html#gear">See what we’ve tested</a>. If yours isn’t there, <a href="mailto:support@slashglow.com">send us the name</a> and we’ll tell you honestly.</p></div></details>
+<details class="fold"><summary>What does it cost?</summary><div class="body"><p>The core app is free: lights, zones, looks, schedules and holiday patterns. Pro is a one-time $14.99 unlock for extras like Mood, Movie mode, Album mode, Day → Night, music-reactive looks and full pedal chains, and it works with your own AI key. Pro Plus ($9.99 more) is for bigger setups: more than 7 controllers or 2 locations. No key? /Glow AI is an add-on to Pro with no setup, $19.99 a year or $2.99 a month. <b>During the open beta, Pro and Pro Plus are free.</b> Start now and Pro is half price for you when the beta ends: $7.49, one time.</p></div></details>
+<details class="fold"><summary>Are you connected with Lotus Lantern?</summary><div class="body"><p>No. /Glow is independent, and isn’t made by or affiliated with the makers of Lotus Lantern, duoCo Strip or any light strip. We name them so you can tell whether your lights will work.</p></div></details>
+</div></section>
+
+<section class="in" id="join"><h2 class="big">Try it on your own lights</h2>
+<p class="sub">/Glow is in open beta on Google Play: free to download, no account. Setup takes about two minutes with the lights powered on.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener">Get it on Google Play</a>
+<p class="fine" style="margin:16px 0 0">On iPhone? <a href="index.html#iphone">Hear when it’s ready</a>. Something not right? <a href="mailto:support@slashglow.com">support@slashglow.com</a></p></section>
+</main>
+<footer style="border-top: 1px solid #1d2230">
+<div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8b93a7">
+<p style="margin: 0"><span style="font-family: Inter, sans-serif; font-weight: 700; color: #e9ecf3"><span style="color: #8ea6ff">/</span>glow</span> · made by ORX Design · slashglow.com</p>
+<p style="margin: 0"><a href="media-center.html" style="color: #8b93a7">TV walls &amp; rooms</a> · <a href="cars.html" style="color: #8b93a7">Cars &amp; trucks</a> · <a href="holiday.html" style="color: #8b93a7">Holiday lights</a> · <a href="plan.html" style="color: #8b93a7">Plan your setup</a> · <a href="community.html" style="color: #8b93a7">Community</a> · <a href="testing.html" style="color: #8b93a7">Tested gear</a> · <a href="privacy.html" style="color: #8b93a7">Privacy</a> · <a href="terms.html" style="color: #8b93a7">Terms</a><br>/Glow is independent and not affiliated with any light, controller or speaker brand.</p>
+</div>
+</footer>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/menu.js?v=2" defer></script>
+<!-- Cloudflare Web Analytics: no cookies, no personal data (see privacy.html). Not on open.html, whose link carries shared looks -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dede2374cf59470e98cf7588ff25a8d3"}'></script>
+</body>
+</html>
