@@ -35,6 +35,9 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
 - Google accounts: ORX-owned accounts (sign-up forms and their Apps Script project, the sign-ups sheet, Play
   Console, Cloudflare, Search Console) only in Zach's **ORX Chrome profile**; check the signed-in account first. In
   Apps Script, confirm the function dropdown shows the function you mean before pressing Run.
+- `.well-known/assetlinks.json` lets slashglow.com/open links open /Glow directly. It needs **all three** Play signing keys (Play Console → Protected with Play →
+  Play app signing): the original one (E5:E9…, the one in Google's snippet there) and the quantum-ready pair (FB:4B…, B8:D0…). Until Dec 27 the first was missing, and
+  Zach's and Autumn's phones both showed “0 verified links”, while Play Console's Deep links page said all was well.
 - Never commit secrets (`.dev.vars`, keys); Worker secrets are set in Cloudflare by Zach.
 - Git author here (public repo): `Zachary Drake <355550010+zburnsdrake@users.noreply.github.com>`.
 
