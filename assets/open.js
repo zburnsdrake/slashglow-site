@@ -37,7 +37,7 @@
   const head = t => box.appendChild(el('p', 'label sub', t));
   const later = plan.items.filter(x => x.when === 'later');
   const rows = list => list.forEach(it => { const c = name(it.id); if (!c) return;
-    const r = el('div', 'item'); r.append(el('span', 'qty', it.qty + '×'), el('span', 'iname', c.name), el('span', 'badge ' + c.status, c.status === 'tested' ? 'Tested' : 'In testing'), el('span', 'iwhy', c.summary)); box.appendChild(r); });
+    const r = el('div', 'item'); r.append(el('span', 'qty', it.qty + '×'), el('span', 'iname', c.name), el('span', 'badge ' + c.status, c.status === 'tested' ? 'Tested' : 'In testing'), el('span', 'iwhy', it.why || c.summary)); box.appendChild(r); });
   if (later.length) head('Order now'); rows(plan.items.filter(x => x.when !== 'later'));
   if (later.length) { head('Order later'); rows(later); }
   const ul = (t, a) => { if (!a.length) return; head(t); const u = el('ul'); a.forEach(x => u.appendChild(el('li', null, x))); box.appendChild(u); };

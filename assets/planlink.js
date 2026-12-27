@@ -1,7 +1,7 @@
 // Plans that travel: a plan packed into a link (and QR code) for the /Glow app, and a plan as plain text.
 // The plan rides in the link's #fragment, which browsers never send to a server: nothing is stored anywhere.
 // Format: "1" + base64url(deflate-raw(JSON)), or "0" + base64url(JSON) where compression isn't available.
-// JSON: {v:1, t:title, i:[[id, qty, later?1:0]], n:[need], m:mock, s:[[do, check, lowMins, highMins, stop 0|1 ok|2 no]], z:[zones], b:budget}
+// JSON: {v:1, t:title, i:[[id, qty, later?1:0, note?]], n:[need], m:mock, s:[[do, check, lowMins, highMins, stop 0|1 ok|2 no]], z:[zones], b:budget}
 (() => {
   'use strict';
   const MAX = 1800; // characters of packed plan; keeps the QR code scannable from a screen
@@ -64,7 +64,7 @@
         if (m.length) st.mins = [Math.min(...m), Math.max(...m)]; if (x[4] === 1) st.stop = 'ok'; else if (x[4] === 2) st.stop = 'no'; return st; };
       return {
         title: s(j.t, 80) || 'Your setup',
-        items: j.i.filter(x => Array.isArray(x) && /^[a-z0-9-]{1,40}$/.test(x[0])).slice(0, 12).map(x => ({ id: x[0], qty: Math.max(1, Math.min(20, parseInt(x[1], 10) || 1)), when: x[2] ? 'later' : 'now' })),
+        items: j.i.filter(x => Array.isArray(x) && /^[a-z0-9-]{1,40}$/.test(x[0])).slice(0, 12).map(x => ({ id: x[0], qty: Math.max(1, Math.min(20, parseInt(x[1], 10) || 1)), when: x[2] ? 'later' : 'now', why: s(x[3], 200) })),
         need: list(j.n, 8, 80), mock: s(j.m, 240),
         steps: (Array.isArray(j.s) ? j.s : []).filter(Array.isArray).map(x => step(x)).filter(x => x.do).slice(0, 12),
         zones: list(j.z, 8, 40), budget: s(j.b, 120)
