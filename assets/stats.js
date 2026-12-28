@@ -6,11 +6,13 @@
   let key = '';
 
   const METRICS = [
-    ['sessions', 'Planner visits (checked)'], ['messages', 'Messages'], ['plans', 'Plans made'], ['offtopic', 'Off-topic replies'],
+    ['sessions', 'Planner visits (checked)'], ['messages', 'Messages answered'], ['failed.app', 'Failed in the app'], ['failed.web', 'Failed on the website'], ['plans', 'Plans made'], ['offtopic', 'Off-topic replies'],
     ['plan.place', 'Kinds of space in plans'], ['plan.kind', 'Kinds of part in plans'], ['plan.part', 'Parts in plans'],
     ['plan.zones', 'Zones per plan'], ['plan.steps', 'Steps per plan'], ['plan.parts', 'Parts per plan'], ['plan.later', 'Plans with "order later" parts'],
     ['space.home', 'Rent or own'], ['space.outlet', 'Outlet'], ['space.sound', 'Sound'], ['space.units', 'Units']
   ];
+  // What the codes under "Failed" mean
+  const CODES = { limit: 'Daily limit reached', garbled: 'Unreadable answer', '400-rescued': '400: format refused, answered on the second try', 400: '400: our request was refused', 401: '401: key refused', 403: '403: key refused', 404: '404: model not found', 429: '429: Gemini limit or credit', 500: '500: Gemini error', 503: '503: Gemini busy', 504: '504: no answer from Gemini' };
   const label = m => (METRICS.find(x => x[0] === m) || [m, m])[1];
   const order = m => { const i = METRICS.findIndex(x => x[0] === m); return i < 0 ? 99 : i; };
   const RANGES = ['0', '1', '2', '3', '1-3', '4-5', '4-6', '6+', '7-9', '10+', 'more'];
@@ -38,7 +40,7 @@
           entries.sort(ranged ? (a, b) => RANGES.indexOf(a[0]) - RANGES.indexOf(b[0]) : (a, b) => b[1] - a[1]);
           const t = el('table');
           for (const [v, n] of entries) {
-            const tr = el('tr', n < min ? 'low' : ''), td = el('td', '', v);
+            const tr = el('tr', n < min ? 'low' : ''), td = el('td', '', metric.startsWith('failed.') ? CODES[v] || v : v);
             if (n < min) td.append(el('span', 'tag', 'under ' + min));
             tr.append(td, el('td', 'n', String(n))); t.append(tr);
           }
