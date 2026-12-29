@@ -15,7 +15,7 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   Play link to the JSON-LD. The beta offer is half off Pro only, for people who start during the open beta; the old "half price for life" is
   for the first testers and must not come back on the site.
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
-- **Stock app pages** (`lotus-lantern.html` first, Dec 26; `led-hue.html`, `banlanx.html`, `led-lamp.html` drafted Dec 29, keep the cost answer the same on all four): one per stock app whose controller family is Tested. Real troubleshooting first, /Glow second;
+- **Stock app pages** (`lotus-lantern.html` first, Dec 26; `led-hue.html`, `banlanx.html`, `led-lamp.html` Dec 29; keep the cost answer the same on all four): one per stock app whose controller family is Tested. Real troubleshooting first, /Glow second;
   say what it can’t do; mark untested names as such; "not affiliated" in the questions. Not in the menu: linked from the lists that name the app.
 - `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
   holds the planner rules and the Cloudflare Worker for `/session`, `/chat`, `/ai`). Edit them there, run its
