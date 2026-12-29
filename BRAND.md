@@ -8,13 +8,13 @@
 
 ## Logo
 - The wordmark is `/glow`: the slash in accent blue `#8ea6ff`, "glow" in `#f2f4f8`, Inter 700, letter-spacing -0.5px.
-- The product's full name is "/Glow: Light Studio"; in running text write "/Glow".
+- The product's full name is "/Glow: LED Light Studio"; in running text write "/Glow". (Renamed from "/Glow: Light Studio" on Dec 29, 2026: a light studio could be for make-up or photography, and people search for LED lights.)
 
 ## Names (decided Nov 20, 2026)
 
 | What | Use | Not |
 |---|---|---|
-| Product, in titles, buttons and sentences | **/Glow** (full name **/Glow: Light Studio** on the store and site title) | Glow |
+| Product, in titles, buttons and sentences | **/Glow** (full name **/Glow: LED Light Studio** on the store and site title) | Glow |
 | Paid tiers | **/Glow Pro** (one-time unlock), **/Glow AI** (hosted assistant) | Glow Pro, Glow AI |
 | Label under the app icon | **/Glow** | |
 | Maker, on the footer, About screen and store page | **ORX Design** | |

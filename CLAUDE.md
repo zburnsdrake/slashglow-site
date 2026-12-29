@@ -1,6 +1,6 @@
 # slashglow.com: notes for Claude
 
-The public website for /Glow: Light Studio (the app lives in zburnsdrake/Glow-Smart-Controller; read its CLAUDE.md
+The public website for /Glow: LED Light Studio (the app lives in zburnsdrake/Glow-Smart-Controller; read its CLAUDE.md
 for the product, decisions and current state). Static HTML on GitHub Pages, custom domain slashglow.com (`CNAME`,
 DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on a branch when a change isn't ready.
 
@@ -24,7 +24,7 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
 
 ## Rules
 - Brand: `BRAND.md`. Above all: **Inter is the only typeface. Never use Space Grotesk** (headings, logo, mockups,
-  images, the app). "/Glow" in text; "/Glow: Light Studio" for the app name.
+  images, the app). "/Glow" in text; "/Glow: LED Light Studio" for the app name.
 - Copy is brand-neutral and honest: don't fake unbuilt features; name a controller family's stock app (e.g. SP110E /
   LED Hue) only once that family is Tested; "replace X app" pages wait until it is.
 - Photos: no kids on camera, no TV screen content we don't own, no speaker/TV brand marks, no AI enhancement.

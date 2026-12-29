@@ -1,6 +1,6 @@
 # slashglow.com
 
-The /Glow: Light Studio website, served by GitHub Pages from this repo (plain HTML, no build step).
+The /Glow: LED Light Studio website, served by GitHub Pages from this repo (plain HTML, no build step).
 
 | Page | What it is |
 | --- | --- |
