@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED strip half dark, wrong color or yellow at the end? What it means</title>
+<meta name="description" content="Dark partway along, red showing as green, yellow at the far end, flicker or nothing at all: what each LED strip problem usually means and how to fix it safely.">
+<meta property="og:title" content="LED strip half dark, wrong color or yellow at the end? What it means">
+<meta property="og:description" content="Dark partway along, red showing as green, yellow at the far end, flicker or nothing at all: what each LED strip problem usually means and how to fix it safely.">
+<meta property="og:image" content="https://slashglow.com/assets/img/glow-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="/Glow: LED Light Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css?v=3">
+<style>
+body{margin:0;background:#0b0d12;color:#e9ecf3;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:#8ea6ff}a:hover{color:#b8c6ff}
+</style>
+<link rel="canonical" href="https://slashglow.com/led-strip-problems.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="/Glow: LED Light Studio">
+<meta property="og:url" content="https://slashglow.com/led-strip-problems.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header style="max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="text-decoration: none; display: flex; align-items: baseline; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.5px"><span style="color: #8ea6ff">/</span><span style="color: #f2f4f8">glow</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="media-center.html" style="color: #b7bfd1; text-decoration: none">TV walls &amp; rooms</a>
+<a href="cars.html" style="color: #b7bfd1; text-decoration: none">Cars &amp; trucks</a>
+<a href="holiday.html" style="color: #b7bfd1; text-decoration: none">Holiday lights</a>
+<a href="plan.html" style="color: #b7bfd1; text-decoration: none">Plan your setup</a>
+<a href="community.html" style="color: #b7bfd1; text-decoration: none">Community</a>
+<a href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener" style="background: #8ea6ff; color: #0b0d12; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 12px">Get the app</a>
+</nav>
+</header>
+<style>
+.fix{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:12px}
+.fix li{counter-increment:f;position:relative;background:#151922;border:1px solid #232a3a;border-radius:16px;padding:18px 20px 18px 62px;color:#a3abbd}
+.fix li::before{content:counter(f);position:absolute;left:18px;top:17px;width:28px;height:28px;border-radius:50%;background:#1f2740;color:#b8c6ff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
+.fix b{color:#f2f4f8}
+.sym{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.sym li{background:#151922;border:1px solid #232a3a;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:8px 28px}
+.sym h3{margin:0;font-size:20px;color:#f2f4f8}
+.sym p{margin:0;color:#b7bfd1;font-size:16px}
+.sym p+p{margin-top:8px}
+.sym b{color:#f2f4f8}
+.sym .bar{height:12px;border-radius:6px;margin-top:12px;max-width:240px}
+.box{background:#10131a;border:1px solid #2a3142;border-radius:20px;padding:22px}
+.box h2{margin:0 0 10px;font-size:20px;color:#f2f4f8}
+.box p{margin:0;color:#b7bfd1;font-size:16px}
+.box p+p{margin-top:10px}
+@media(max-width:700px){.sym li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="pg">
+<section class="hero2" id="top">
+<div>
+<h1>What is your LED strip trying to tell you?</h1>
+<p class="lead">Most strips that look broken aren’t. Where the light stops, and what color it turns, usually points at the cause. Find yours below. We’ve had several of these on our own wall and in our own car.</p>
+<div class="btns"><a class="btn" href="#find">Find the problem</a><a class="btn ghost" href="which-app.html">Which app does mine need?</a></div>
+</div>
+<div class="box"><h2>Before you touch anything</h2>
+<p>Unplug the adapter first, and only work on the low-voltage side: the strip, the controller and the plug between them. Never open the adapter.</p>
+<p>Check that the voltage on the adapter matches the one printed on the strip. A 12V adapter on a 5V strip can destroy it in a moment.</p>
+<p><b>Stop using it</b> if a connector is hot, smells, or has turned brown.</p></div>
+</section>
+
+<section class="band" id="find"><div class="in">
+<h2 class="big">What do you see?</h2>
+<p class="sub">Some of these only happen on pixel strips, the kind that can show many colors at once.</p>
+<ul class="sym">
+<li><div><h3>Lit partway, then a clean stop</h3><div class="bar" style="background:linear-gradient(90deg,#8ea6ff 0 58%,#1b2030 58%)"></div></div><div><p><b>Usually a setting.</b> A pixel controller only lights as many LEDs as it thinks it has. Raise the pixel count in the app. In our car, one lost number left part of the dash dark, and it took us a day or two to find.</p><p>Still dark with a high number? Check the connector or the solder joint right where the light ends.</p></div></li>
+<li><div><h3>Red shows as green, or blue as red</h3><div class="bar" style="background:linear-gradient(90deg,#4fd18b,#4fd18b)"></div></div><div><p><b>The color order.</b> Strips expect their colors in different orders. Set the app to pure red, then change the order until the strip agrees. GRB is the usual one for WS2812B.</p></div></li>
+<li><div><h3>White turns yellow or pink toward the end</h3><div class="bar" style="background:linear-gradient(90deg,#f4f7ff,#ffe6a8 60%,#e9a15f)"></div></div><div><p><b>Power is running out along the strip.</b> Blue fades first, so white goes warm. On our 5V WS2812B strip it starts to show after about 3 meters at full white.</p><p>Turn the brightness down to about 80%, or feed power into both ends. Colors need less power than white, so you may only notice it on white.</p></div></li>
+<li><div><h3>Flicker, or random colors</h3><div class="bar" style="background:repeating-linear-gradient(90deg,#8ea6ff 0 14px,#1b2030 14px 22px,#ff8fb1 22px 34px,#1b2030 34px 40px)"></div></div><div><p><b>Often a loose data or ground connection.</b> Push each connector home and look for a stray strand. If it only flickers when it’s bright, the adapter may be too small.</p><p>If one LED is bad, everything after it can go wrong too. The first one that misbehaves, or the one just before it, is the one to look at.</p></div></li>
+<li><div><h3>Nothing lights at all</h3><div class="bar" style="background:#1b2030"></div></div><div><p><b>Check the arrows.</b> A pixel strip has a direction, and the arrows printed on it must point away from the controller. Then check the adapter, then the chip type and pixel count in the app.</p><p>In <a href="led-hue.html">LED Hue</a>, one stray tap on the setup screen can make a healthy strip look dead. It happened to ours.</p></div></li>
+<li><div><h3>It lights, but no app can find it</h3></div><div><p><b>Something else may be holding it.</b> Light controllers usually talk to one phone at a time. Force stop other light apps and check the other phones in the house, then <a href="which-app.html">look up its Bluetooth name</a>.</p></div></li>
+</ul>
+</div></section>
+
+<section class="in">
+<div class="two">
+<div><h2 class="big">How /Glow helps.</h2><p class="sub" style="margin:0">It’s a free light app, so it can fix settings, not wiring. These are the parts that save time.</p></div>
+<ul class="ticks">
+<li><b>“Light cuts off?”</b> finds the pixel count with you, one question at a time.</li>
+<li><b>“Fix colors”</b> sorts out the color order the same way.</li>
+<li><b>A power limit</b> keeps whites clean for the adapter you have.</li>
+<li><b>The planner</b> checks voltage, plug and power before you <a href="plan.html">buy parts</a>.</li>
+</ul>
+</div>
+</section>
+<section class="in" id="faq"><div class="faq">
+<h2 class="big">Questions</h2>
+<details class="fold"><summary>Can I cut an LED strip?</summary><div class="body"><p>Yes, only on the marked cut lines and only with the power unplugged. On a pixel strip, keep the end that goes to the controller, and lower the pixel count to match afterwards.</p></div></details>
+<details class="fold"><summary>Can I join two strips?</summary><div class="body"><p>Only if they have the same voltage and the same number of pins. Two strips in a row need the power of both, so the adapter has to be big enough, and the far end is where white goes warm first.</p></div></details>
+<details class="fold"><summary>Is it normal for the adapter to get warm?</summary><div class="body"><p>Warm is normal. Too hot to hold your hand on isn’t. Unplug it and use a bigger one, with air around it.</p></div></details>
+<details class="fold"><summary>My strip is glued in and I can’t reach the end.</summary><div class="body"><p>Start with the settings, because they need no tools: pixel count, then color order, then brightness. If those don’t change anything, the joint nearest the place where the light goes wrong is the next thing to reach.</p></div></details>
+</div></section>
+
+<section class="in" id="join"><h2 class="big">Try it on your own lights</h2>
+<p class="sub">/Glow is on Google Play: free to download, no account. Setup takes about two minutes with the lights powered on.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener">Get it on Google Play</a>
+<p class="fine" style="margin:16px 0 0">On iPhone? <a href="index.html#iphone">Hear when it’s ready</a>. Something not right? <a href="mailto:support@slashglow.com">support@slashglow.com</a></p></section>
+</main>
+<footer style="border-top: 1px solid #1d2230">
+<div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8b93a7">
+<p style="margin: 0"><span style="font-family: Inter, sans-serif; font-weight: 700; color: #e9ecf3"><span style="color: #8ea6ff">/</span>glow</span> · made by ORX Design · slashglow.com</p>
+<p style="margin: 0"><a href="media-center.html" style="color: #8b93a7">TV walls &amp; rooms</a> · <a href="cars.html" style="color: #8b93a7">Cars &amp; trucks</a> · <a href="holiday.html" style="color: #8b93a7">Holiday lights</a> · <a href="plan.html" style="color: #8b93a7">Plan your setup</a> · <a href="community.html" style="color: #8b93a7">Community</a> · <a href="testing.html" style="color: #8b93a7">Tested gear</a> · <a href="privacy.html" style="color: #8b93a7">Privacy</a> · <a href="terms.html" style="color: #8b93a7">Terms</a><br>/Glow is independent and not affiliated with any light, controller or speaker brand.</p>
+</div>
+</footer>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/menu.js?v=2" defer></script>
+<!-- Cloudflare Web Analytics: no cookies, no personal data (see privacy.html). Not on open.html, whose link carries shared looks -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dede2374cf59470e98cf7588ff25a8d3"}'></script>
+</body>
+</html>
