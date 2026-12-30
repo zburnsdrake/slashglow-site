@@ -10,13 +10,10 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   controllers with `?name=<model>&kind=car|rgb|pixel|string`; script `assets/capture.js`, stores only in the browser).
   `assets/pages.css` styles the home sections, media-center and holiday; `wall.js` and `tree.js` draw their scenes (tree.js copies
   the app's eight `STRING_PATTERNS`: keep them in step). All menus list the same five pages.
-  **Open beta (Dec 24):** every button links straight to Google Play (`com.orxstrategy.glow`, no tracking tags); there is no Android sign-up any more.
-  **Launch day:** change "open beta" wording to launch wording (pills, cost answers, the "Try it" sections, `grep -n "open beta" *.html`) and add the
-  Play link to the JSON-LD. The beta offer is half off Pro only, for people who start during the open beta; the old "half price for life" is
-  for the first testers and must not come back on the site.
+  Every button links straight to Google Play (`com.orxstrategy.glow`, no tracking tags); there is no Android sign-up any more.
+  The beta offers (half off for people who had /Glow before launch) live in the app only; never put them on the site.
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
-- **Launch branch (`launch`, drafted Dec 29):** all launch wording, the home page's price section (`#price`), `which-app.html`, the store link and a free offer in the JSON-LD, and Speed glow's car-only wording in privacy.html. Merge it into `main`
-  the minute Zach presses Publish in Play Console, not before (then set the dates in privacy.html and sitemap.xml). Merge `main` into it if the site changes meanwhile.
+- **Launched Dec 29, 2026, 10:41 PM.** The site has its launch wording (prices, 15-minute trial, Play link and free offer in the JSON-LD). No beta wording from here on.
 - **`which-app.html`** looks a light up by its Bluetooth name (`assets/which-app.js`, nothing typed leaves the browser). It is the one page that names stock apps of untested families, marked as such (Zach, Dec 29).
   `node scripts/check-names.mjs` checks it against the app's `guessModel` and `TESTED_MODELS`: run it when either changes.
 - **Who makes /Glow** (`#maker` on the home page, Dec 29): Zach's own voice, first name only, no town, no kids. What happened: the car kit's app changed the pixel count by itself after months of no trouble, and didn't always send the corrected number. Say "make", not "coded". Say what the person gets ("/Glow keeps your settings the way you left them"), not how or when it's sent; on the LED LAMP page, that the count "changed without us touching it", not that the app did it. The vision in one line: an app that disappears, until all you notice is your own glow in the room. ORX Design stays a small footer credit; /Glow isn't nested under a studio (Zach, Dec 29).
