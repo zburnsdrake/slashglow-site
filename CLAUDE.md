@@ -15,6 +15,8 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   Play link to the JSON-LD. The beta offer is half off Pro only, for people who start during the open beta; the old "half price for life" is
   for the first testers and must not come back on the site.
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
+- **`which-app.html`** (live Dec 29) looks a light up by its Bluetooth name (`assets/which-app.js`, nothing typed leaves the browser). It is the one page that names stock apps of untested families, marked as such (Zach, Dec 29).
+  `node scripts/check-names.mjs` checks it against the app's `guessModel` and `TESTED_MODELS`: run it when either changes.
 - **Stock app pages** (`lotus-lantern.html` first, Dec 26; `led-hue.html`, `banlanx.html`, `led-lamp.html` Dec 29; keep the cost answer the same on all four): one per stock app whose controller family is Tested. Real troubleshooting first, /Glow second;
   say what it can’t do; mark untested names as such; "not affiliated" in the questions. Not in the menu: linked from the lists that name the app.
 - `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
