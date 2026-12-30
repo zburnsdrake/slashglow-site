@@ -17,6 +17,7 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
 - **`which-app.html`** (live Dec 29) looks a light up by its Bluetooth name (`assets/which-app.js`, nothing typed leaves the browser). It is the one page that names stock apps of untested families, marked as such (Zach, Dec 29).
   `node scripts/check-names.mjs` checks it against the app's `guessModel` and `TESTED_MODELS`: run it when either changes.
+- **Who makes /Glow** (`#maker` on the home page, Dec 29): Zach's own voice, first name only, no town, no kids. What happened: the car kit's app changed the pixel count by itself after months of no trouble, and didn't always send the corrected number. Say "make", not "coded". ORX Design stays a small footer credit; /Glow isn't nested under a studio (Zach, Dec 29).
 - **How we stand out (Zach, Dec 29: "actively differentiating ourselves without coming across reactionary"):** say what /Glow does and shows on real lights; never name or answer another indie app.
 - **Guides** (live Dec 29): `led-strip-problems.html` (what a strip's fault means), `music-lights.html` (lights that follow any speaker), `aurelux.html` (IOTBT strings). Only from things that happened on Zach's own lights; a few good ones, not many
   thin ones. Linked from the home page's "Will it work" section, which-app and holiday.
