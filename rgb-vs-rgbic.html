@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGB vs. RGBIC vs. addressable LED strips, explained</title>
+<meta name="description" content="What RGB, RGBIC and addressable mean, how to tell which LED strip you have in a minute, what each one can do, and which to buy for a TV, a desk or a shelf.">
+<meta property="og:title" content="RGB vs. RGBIC vs. addressable LED strips, explained">
+<meta property="og:description" content="What RGB, RGBIC and addressable mean, how to tell which LED strip you have in a minute, what each one can do, and which to buy for a TV, a desk or a shelf.">
+<meta property="og:image" content="https://slashglow.com/assets/img/glow-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="/Glow: LED Light Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css?v=3">
+<style>
+body{margin:0;background:#0b0d12;color:#e9ecf3;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:#8ea6ff}a:hover{color:#b8c6ff}
+</style>
+<link rel="canonical" href="https://slashglow.com/rgb-vs-rgbic.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="/Glow: LED Light Studio">
+<meta property="og:url" content="https://slashglow.com/rgb-vs-rgbic.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header style="max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="text-decoration: none; display: flex; align-items: baseline; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.5px"><span style="color: #8ea6ff">/</span><span style="color: #f2f4f8">glow</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="media-center.html" style="color: #b7bfd1; text-decoration: none">TV walls &amp; rooms</a>
+<a href="cars.html" style="color: #b7bfd1; text-decoration: none">Cars &amp; trucks</a>
+<a href="holiday.html" style="color: #b7bfd1; text-decoration: none">Holiday lights</a>
+<a href="plan.html" style="color: #b7bfd1; text-decoration: none">Plan your setup</a>
+<a href="community.html" style="color: #b7bfd1; text-decoration: none">Community</a>
+<a href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow&amp;utm_source=site-guides&amp;utm_campaign=rgb-vs-rgbic&amp;referrer=utm_source%3Dsite-guides%26utm_campaign%3Drgb-vs-rgbic" rel="noopener" style="background: #8ea6ff; color: #0b0d12; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 12px">Get the app</a>
+</nav>
+</header>
+<style>
+.fix{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:12px}
+.fix li{counter-increment:f;position:relative;background:#151922;border:1px solid #232a3a;border-radius:16px;padding:18px 20px 18px 62px;color:#a3abbd}
+.fix li::before{content:counter(f);position:absolute;left:18px;top:17px;width:28px;height:28px;border-radius:50%;background:#1f2740;color:#b8c6ff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
+.fix b{color:#f2f4f8}
+.draw{background:#10131a;border:1px solid #2a3142;border-radius:22px;padding:24px}
+.strips{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.strips b{display:block;font-size:19px;color:#f2f4f8}.strips span{color:#a3abbd;font-size:16px}
+.strips svg{display:block;width:100%;height:auto;margin-top:8px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:24px 0 0;padding:0;list-style:none}
+.kinds li{background:#151922;border:1px solid #232a3a;border-radius:18px;padding:22px}
+.kinds h3{margin:0 0 4px;font-size:21px;color:#f2f4f8}
+.kinds .aka{margin:0 0 12px;color:#8b93a7;font-size:15px}
+.kinds dl{margin:0;display:grid;gap:10px}
+.kinds dt{font-size:14px;font-weight:600;color:#8ea6ff}
+.kinds dd{margin:0;color:#b7bfd1;font-size:16px}
+.pick{margin:0;padding:0;list-style:none;border-top:1px solid #232a3a}
+.pick li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid #232a3a;color:#b7bfd1}
+.pick b{color:#f2f4f8}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #232a3a}
+.shot figcaption{margin-top:10px;color:#8b93a7;font-size:15px}
+@media(max-width:640px){.pick li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="pg">
+<section class="hero2" id="top">
+<div>
+<h1>RGB, RGBIC or addressable?</h1>
+<p class="lead">The kind of strip you have decides what it can show, which controller runs it and where you can cut it. Here’s how to tell them apart in about a minute.</p>
+<div class="btns"><a class="btn" href="#tell">Tell which one I have</a><a class="btn ghost" href="#buy">Help me choose one</a></div>
+</div>
+<div class="draw"><ul class="strips" aria-label="How the three kinds of strip show color"><li><b>Plain RGB</b><span>One color for the whole strip</span><svg viewBox="0 0 560 34" aria-hidden="true"><rect x="8" y="0" width="544" height="34" rx="9" fill="#1b2130" stroke="#2f3850"/><circle cx="37.3" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="37.3" cy="17" r="8.5" fill="#8b6cff"/><circle cx="72.0" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="72.0" cy="17" r="8.5" fill="#8b6cff"/><circle cx="106.7" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="106.7" cy="17" r="8.5" fill="#8b6cff"/><circle cx="141.3" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="141.3" cy="17" r="8.5" fill="#8b6cff"/><circle cx="176.0" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="176.0" cy="17" r="8.5" fill="#8b6cff"/><circle cx="210.7" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="210.7" cy="17" r="8.5" fill="#8b6cff"/><circle cx="245.3" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="245.3" cy="17" r="8.5" fill="#8b6cff"/><circle cx="280.0" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="280.0" cy="17" r="8.5" fill="#8b6cff"/><circle cx="314.7" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="314.7" cy="17" r="8.5" fill="#8b6cff"/><circle cx="349.3" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="349.3" cy="17" r="8.5" fill="#8b6cff"/><circle cx="384.0" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="384.0" cy="17" r="8.5" fill="#8b6cff"/><circle cx="418.7" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="418.7" cy="17" r="8.5" fill="#8b6cff"/><circle cx="453.3" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="453.3" cy="17" r="8.5" fill="#8b6cff"/><circle cx="488.0" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="488.0" cy="17" r="8.5" fill="#8b6cff"/><circle cx="522.7" cy="17" r="17" fill="#8b6cff" opacity=".22"/><circle cx="522.7" cy="17" r="8.5" fill="#8b6cff"/></svg></li><li><b>RGBIC</b><span>One color for each short section</span><svg viewBox="0 0 560 34" aria-hidden="true"><rect x="8" y="0" width="544" height="34" rx="9" fill="#1b2130" stroke="#2f3850"/><circle cx="37.3" cy="17" r="17" fill="#ff5d6c" opacity=".22"/><circle cx="37.3" cy="17" r="8.5" fill="#ff5d6c"/><circle cx="72.0" cy="17" r="17" fill="#ff5d6c" opacity=".22"/><circle cx="72.0" cy="17" r="8.5" fill="#ff5d6c"/><circle cx="106.7" cy="17" r="17" fill="#ff5d6c" opacity=".22"/><circle cx="106.7" cy="17" r="8.5" fill="#ff5d6c"/><circle cx="141.3" cy="17" r="17" fill="#ffb547" opacity=".22"/><circle cx="141.3" cy="17" r="8.5" fill="#ffb547"/><line x1="124.0" y1="5" x2="124.0" y2="29" stroke="#5a668a" stroke-dasharray="3 3"/><circle cx="176.0" cy="17" r="17" fill="#ffb547" opacity=".22"/><circle cx="176.0" cy="17" r="8.5" fill="#ffb547"/><circle cx="210.7" cy="17" r="17" fill="#ffb547" opacity=".22"/><circle cx="210.7" cy="17" r="8.5" fill="#ffb547"/><circle cx="245.3" cy="17" r="17" fill="#3ecf8e" opacity=".22"/><circle cx="245.3" cy="17" r="8.5" fill="#3ecf8e"/><line x1="228.0" y1="5" x2="228.0" y2="29" stroke="#5a668a" stroke-dasharray="3 3"/><circle cx="280.0" cy="17" r="17" fill="#3ecf8e" opacity=".22"/><circle cx="280.0" cy="17" r="8.5" fill="#3ecf8e"/><circle cx="314.7" cy="17" r="17" fill="#3ecf8e" opacity=".22"/><circle cx="314.7" cy="17" r="8.5" fill="#3ecf8e"/><circle cx="349.3" cy="17" r="17" fill="#5b8cff" opacity=".22"/><circle cx="349.3" cy="17" r="8.5" fill="#5b8cff"/><line x1="332.0" y1="5" x2="332.0" y2="29" stroke="#5a668a" stroke-dasharray="3 3"/><circle cx="384.0" cy="17" r="17" fill="#5b8cff" opacity=".22"/><circle cx="384.0" cy="17" r="8.5" fill="#5b8cff"/><circle cx="418.7" cy="17" r="17" fill="#5b8cff" opacity=".22"/><circle cx="418.7" cy="17" r="8.5" fill="#5b8cff"/><circle cx="453.3" cy="17" r="17" fill="#b07cff" opacity=".22"/><circle cx="453.3" cy="17" r="8.5" fill="#b07cff"/><line x1="436.0" y1="5" x2="436.0" y2="29" stroke="#5a668a" stroke-dasharray="3 3"/><circle cx="488.0" cy="17" r="17" fill="#b07cff" opacity=".22"/><circle cx="488.0" cy="17" r="8.5" fill="#b07cff"/><circle cx="522.7" cy="17" r="17" fill="#b07cff" opacity=".22"/><circle cx="522.7" cy="17" r="8.5" fill="#b07cff"/></svg></li><li><b>Addressable</b><span>A color for every single LED</span><svg viewBox="0 0 560 34" aria-hidden="true"><rect x="8" y="0" width="544" height="34" rx="9" fill="#1b2130" stroke="#2f3850"/><circle cx="37.3" cy="17" r="17" fill="#fa4242" opacity=".22"/><circle cx="37.3" cy="17" r="8.5" fill="#fa4242"/><circle cx="72.0" cy="17" r="17" fill="#fa8b42" opacity=".22"/><circle cx="72.0" cy="17" r="8.5" fill="#fa8b42"/><circle cx="106.7" cy="17" r="17" fill="#fad542" opacity=".22"/><circle cx="106.7" cy="17" r="8.5" fill="#fad542"/><circle cx="141.3" cy="17" r="17" fill="#d5fa42" opacity=".22"/><circle cx="141.3" cy="17" r="8.5" fill="#d5fa42"/><circle cx="176.0" cy="17" r="17" fill="#8bfa42" opacity=".22"/><circle cx="176.0" cy="17" r="8.5" fill="#8bfa42"/><circle cx="210.7" cy="17" r="17" fill="#42fa42" opacity=".22"/><circle cx="210.7" cy="17" r="8.5" fill="#42fa42"/><circle cx="245.3" cy="17" r="17" fill="#42fa8b" opacity=".22"/><circle cx="245.3" cy="17" r="8.5" fill="#42fa8b"/><circle cx="280.0" cy="17" r="17" fill="#42fad5" opacity=".22"/><circle cx="280.0" cy="17" r="8.5" fill="#42fad5"/><circle cx="314.7" cy="17" r="17" fill="#42d5fa" opacity=".22"/><circle cx="314.7" cy="17" r="8.5" fill="#42d5fa"/><circle cx="349.3" cy="17" r="17" fill="#428bfa" opacity=".22"/><circle cx="349.3" cy="17" r="8.5" fill="#428bfa"/><circle cx="384.0" cy="17" r="17" fill="#4242fa" opacity=".22"/><circle cx="384.0" cy="17" r="8.5" fill="#4242fa"/><circle cx="418.7" cy="17" r="17" fill="#8b42fa" opacity=".22"/><circle cx="418.7" cy="17" r="8.5" fill="#8b42fa"/><circle cx="453.3" cy="17" r="17" fill="#d542fa" opacity=".22"/><circle cx="453.3" cy="17" r="8.5" fill="#d542fa"/><circle cx="488.0" cy="17" r="17" fill="#fa42d5" opacity=".22"/><circle cx="488.0" cy="17" r="8.5" fill="#fa42d5"/><circle cx="522.7" cy="17" r="17" fill="#fa428b" opacity=".22"/><circle cx="522.7" cy="17" r="8.5" fill="#fa428b"/></svg></li></ul></div>
+</section>
+
+<section class="band" id="kinds"><div class="in">
+<h2 class="big">What the names mean.</h2>
+<ul class="kinds">
+<li><h3>Plain RGB</h3><p class="aka">Often just “color changing”</p><dl>
+<div><dt>What it shows</dt><dd>One color at a time. It can fade, flash and follow music, but the whole strip does it together.</dd></div>
+<div><dt>Power and pads</dt><dd>Usually 12 or 24 volts, or 5 on a USB plug. Four pads: one for power, and R, G and B.</dd></div>
+<div><dt>Cutting</dt><dd>On the marked lines, usually every three LEDs.</dd></div></dl></li>
+<li><h3>RGBIC</h3><p class="aka">Also “dream color”</p><dl>
+<div><dt>What it shows</dt><dd>Different colors in different sections. The IC is a small chip, and each chip runs a few LEDs.</dd></div>
+<div><dt>Power and pads</dt><dd>Often 12 or 24 volts. Three pads on most: power, data and ground.</dd></div>
+<div><dt>Cutting</dt><dd>Only between sections, and some brands can’t be cut at all. Check before you buy.</dd></div></dl></li>
+<li><h3>Addressable</h3><p class="aka">Also “pixel”, or a chip name like WS2812B</p><dl>
+<div><dt>What it shows</dt><dd>A color for every LED. RGBIC strips are addressable too, just in bigger steps.</dd></div>
+<div><dt>Power and pads</dt><dd>WS2812B runs on 5 volts. Three pads, and arrows that show which way the data goes.</dd></div>
+<div><dt>Cutting</dt><dd>After any LED on a WS2812B, on the marked line.</dd></div></dl></li>
+<li><h3>With real white</h3><p class="aka">RGBW, RGBCW, RGBCCT</p><dl>
+<div><dt>What it shows</dt><dd>Color, plus white from its own white LEDs. RGB can only mix a white, and it usually has a tint.</dd></div>
+<div><dt>Power and pads</dt><dd>At least one more wire than the same strip without white, so it needs a controller made for it.</dd></div>
+<div><dt>Cutting</dt><dd>On the marked lines.</dd></div></dl></li>
+</ul>
+</div></section>
+
+<section class="in" id="tell">
+<h2 class="big">Tell which one you have.</h2>
+<ol class="fix">
+<li><b>Watch it change color.</b> Play a rainbow in its own app. If you ever see two colors at once, it’s RGBIC or addressable. If the whole strip always changes together, it’s plain RGB.</li>
+<li><b>Count the pads.</b> Unplug it and look at a cut line. R, G and B next to the power pad means plain RGB. A pad marked D, DI or DIN means the strip takes data, so it’s RGBIC or addressable.</li>
+<li><b>Look for arrows.</b> They only appear on strips that take data, and they point away from the controller.</li>
+<li><b>Read the voltage.</b> It’s printed on the strip. Match it before you buy an adapter or a controller: 12 volts can destroy a 5-volt strip in a moment.</li>
+</ol>
+</section>
+
+<section class="band" id="match"><div class="in">
+<div class="two">
+<div><h2 class="big">The controller has to match.</h2>
+<p class="sub" style="margin:0">Swapping the little box is fine, as long as it speaks to your kind of strip.</p></div>
+<ul class="ticks">
+<li><b>An RGB controller can’t run an addressable strip,</b> and the other way around. One sends power to three colors. The other sends data to chips.</li>
+<li><b>A pixel controller needs to know how many pixels it has.</b> Set the number too low and the rest of the strip stays dark. In our car, <a href="led-lamp.html">that one number</a> cost us a day or two.</li>
+<li><b>Connectors come in 3-pin and 4-pin.</b> We nearly ordered the wrong ones for our media wall. Checking the plan first caught it.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="in" id="buy">
+<div class="two" style="align-items:center">
+<div>
+<h2 class="big">Which one should you buy?</h2>
+<ul class="pick">
+<li><b>A steady glow behind a TV or a bed</b><span>Plain RGB. It costs the least, and there’s the least to set up.</span></li>
+<li><b>Different colors in different places</b><span>Several strips, each on its own controller. That’s how our wall works.</span></li>
+<li><b>Colors that move along the strip</b><span>RGBIC or addressable.</span></li>
+<li><b>Light to read, cook or work by</b><span>One with real white LEDs.</span></li>
+</ul>
+</div>
+<figure class="shot"><img src="assets/img/wall/violet-1000.jpg" width="1000" height="563" alt="A TV wall at night with violet light behind the screen, teal behind each speaker and blue under the counter" loading="lazy"><figcaption>Our wall: five strips, each showing one color. The mix comes from having five, not from the kind of strip.</figcaption></figure>
+</div>
+<p style="margin:30px 0 0;color:#a3abbd;max-width:760px">Not sure how the parts fit together? <a href="plan.html">Tell the planner about your space</a>. It checks the strip, controller, connectors and power against each other before you buy.</p>
+</section>
+
+<section class="band" id="glow"><div class="in">
+<h2 class="big">What /Glow does with each.</h2>
+<p class="sub">/Glow is our light app. It talks to the controller, so the controller’s name matters more than the brand on the box.</p>
+<ul class="ticks" style="max-width:820px">
+<li><b>Plain RGB:</b> every look, music and schedules, with the strip as one zone.</li>
+<li><b>RGBIC and addressable:</b> the same, and each strip shows one color at a time in /Glow. Some BanlanX controllers can add moving effects of their own while music plays.</li>
+<li><b>Light strings with IOTBT in the name:</b> eight patterns with different colors from bulb to bulb, like the ones <a href="holiday.html">on our tree</a>.</li>
+<li><b>Real white LEDs:</b> /Glow can’t run these. Use the maker’s app for the white.</li>
+</ul>
+<p style="margin:24px 0 0"><a class="btn ghost" href="which-app.html">Look up my controller</a></p>
+</div></section>
+
+<section class="in" id="faq"><div class="faq">
+<h2 class="big">Questions</h2>
+<details class="fold"><summary>Is RGBIC the same as addressable?</summary><div class="body"><p>Nearly. Both have chips that let parts of the strip show different colors. Brands tend to say RGBIC when a chip runs a short section, and addressable or pixel when every LED is on its own.</p></div></details>
+<details class="fold"><summary>Can I turn a plain RGB strip into RGBIC?</summary><div class="body"><p>No. The chips are built into the strip. You’d need a new strip and a controller to match.</p></div></details>
+<details class="fold"><summary>Can I join an RGB strip to an RGBIC strip?</summary><div class="body"><p>Not on one controller. Give each its own, and an app that runs both can play them together. In /Glow every controller is a zone, whoever made it, and that part is free.</p></div></details>
+<details class="fold"><summary>Is RGBIC better for music?</summary><div class="body"><p>It gives one strip more to do. But two or three plain strips in different spots, each following its own part of the song, can fill a room better than one fancy strip.</p></div></details>
+<details class="fold"><summary>Part of my strip is dark, or the colors are wrong.</summary><div class="body"><p>That’s often a setting. <a href="led-strip-problems.html">Start with what you see</a>, and it’ll point you to the cause.</p></div></details>
+</div></section>
+
+<section class="in" id="join"><h2 class="big">Try it on your own lights</h2>
+<p class="sub">/Glow is on Google Play: free to download, no account. Setup takes about two minutes with the lights powered on.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow&amp;utm_source=site-guides&amp;utm_campaign=rgb-vs-rgbic&amp;referrer=utm_source%3Dsite-guides%26utm_campaign%3Drgb-vs-rgbic" rel="noopener">Get it on Google Play</a>
+<p class="fine" style="margin:16px 0 0">On iPhone? <a href="index.html#iphone">Hear when it’s ready</a>. Something not right? <a href="mailto:support@slashglow.com">support@slashglow.com</a></p></section>
+</main>
+<footer style="border-top: 1px solid #1d2230">
+<div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8b93a7">
+<p style="margin: 0"><span style="font-family: Inter, sans-serif; font-weight: 700; color: #e9ecf3"><span style="color: #8ea6ff">/</span>glow</span> · made by ORX Design · slashglow.com</p>
+<p style="margin: 0"><a href="media-center.html" style="color: #8b93a7">TV walls &amp; rooms</a> · <a href="cars.html" style="color: #8b93a7">Cars &amp; trucks</a> · <a href="holiday.html" style="color: #8b93a7">Holiday lights</a> · <a href="plan.html" style="color: #8b93a7">Plan your setup</a> · <a href="community.html" style="color: #8b93a7">Community</a> · <a href="testing.html" style="color: #8b93a7">Tested gear</a> · <a href="privacy.html" style="color: #8b93a7">Privacy</a> · <a href="terms.html" style="color: #8b93a7">Terms</a><br>/Glow is independent and not affiliated with any light, controller or speaker brand.</p>
+</div>
+</footer>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/menu.js?v=2" defer></script>
+<!-- Cloudflare Web Analytics: no cookies, no personal data (see privacy.html). Not on open.html, whose link carries shared looks -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dede2374cf59470e98cf7588ff25a8d3"}'></script>
+</body>
+</html>
