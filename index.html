@@ -173,12 +173,12 @@ a{color:#8ea6ff}a:hover{color:#b8c6ff}
 .realclip .fr{position:relative;border-radius:24px;overflow:hidden;border:1px solid #2a3142;background:#07080b;aspect-ratio:16/9}
 .realclip video{display:block;width:100%;height:100%;object-fit:cover}
 .realclip .pl{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(180deg,rgba(7,8,11,0) 55%,rgba(7,8,11,.6));color:#fff;font:600 17px/1 Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-start;padding:22px}
-.realclip .pl span{display:inline-flex;align-items:center;gap:10px;background:#8ea6ff;color:#0b0d12;border-radius:999px;padding:14px 22px}
+.realclip .pl span{display:inline-flex;align-items:center;gap:10px;background:#8ea6ff;color:#0b0d12;border-radius:999px;padding:14px 20px;white-space:nowrap}
 .realclip .pl span::before{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:#0b0d12}
 .realclip .pl:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:24px}
 .realclip figcaption{margin-top:12px;font-size:15px;color:#8b93a7}
 </style>
-<div class="fr"><video src="assets/clips/wall-music.mp4" poster="assets/clips/wall-music.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Our TV wall following a song: the ceiling, both speakers, the TV and the counter change color on their own"></video><button class="pl" type="button" aria-label="Play the clip of our wall following a song"><span>Watch our wall follow a song</span></button></div>
+<div class="fr"><video src="assets/clips/wall-music.mp4" poster="assets/clips/wall-music.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Our TV wall following a song: the ceiling, both speakers, the TV and the counter change color on their own"></video><button class="pl" type="button" aria-label="Play the clip of our wall following a song"><span>Watch it follow a song</span></button></div>
 <figcaption>Our own wall, at real speed. Silent, because the song isn’t ours to share.</figcaption>
 <script>(function(){var f=document.getElementById('wallclip'),v=f.querySelector('video'),b=f.querySelector('.pl');b.onclick=function(){b.hidden=true;b.style.display='none';v.controls=true;v.play().catch(function(){})};})();</script>
 </figure>
