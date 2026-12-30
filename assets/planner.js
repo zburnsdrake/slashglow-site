@@ -138,7 +138,7 @@
         if (!packed) { panel.appendChild(el('p', null, 'This plan is too long for a code. Copy it as text instead.')); }
         else {
           const android = /Android/i.test(navigator.userAgent);
-          if (android) { const a = el('a', 'btn', 'Open in /Glow'); a.href = PL.intent(packed); panel.appendChild(a); }
+          if (android) { const a = el('a', 'btn', 'Open in /Glow'); a.href = PL.intent(packed, 'site-planner', 'plan'); panel.appendChild(a); }
           else {
             panel.appendChild(el('p', null, 'Scan with your Android phone’s camera to open this plan in /Glow. It opens your parts, steps and zones, ready to set up.'));
             panel.appendChild(PL.qrSVG(PL.link(packed), 240));

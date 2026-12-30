@@ -101,9 +101,12 @@
       return j && j.glowShare >= 2 && Array.isArray(j.items) && j.items.length ? j : null;
     } catch (e) { return null; }
   }
-  const shareIntent = packed => `intent://share?s=${packed}#Intent;scheme=glowplan;package=com.orxstrategy.glow;S.browser_fallback_url=${encodeURIComponent('https://slashglow.com/index.html#beta')};end`;
+  // Google Play, tagged with a fixed kind and page name (scripts/tag-play-links.mjs has the rules). Never anything from the link itself.
+  const store = (kind, page) => `https://play.google.com/store/apps/details?id=com.orxstrategy.glow&utm_source=${kind}&utm_campaign=${page}&referrer=utm_source%3D${kind}%26utm_campaign%3D${page}`;
+  // No /Glow on the phone yet: the fallback opens its Google Play page
+  const shareIntent = packed => `intent://share?s=${packed}#Intent;scheme=glowplan;package=com.orxstrategy.glow;S.browser_fallback_url=${encodeURIComponent(store('site-shared', 'shared-look'))};end`;
   const link = packed => `https://slashglow.com/open#p=${packed}`;
-  const intent = packed => `intent://plan?p=${packed}#Intent;scheme=glowplan;package=com.orxstrategy.glow;S.browser_fallback_url=${encodeURIComponent('https://slashglow.com/index.html#beta')};end`;
+  const intent = (packed, kind = 'site-shared', page = 'shared-plan') => `intent://plan?p=${packed}#Intent;scheme=glowplan;package=com.orxstrategy.glow;S.browser_fallback_url=${encodeURIComponent(store(kind, page))};end`;
 
   // A QR code as an SVG element (needs assets/qr.js)
   function qrSVG(textToEncode, px) {
@@ -118,5 +121,5 @@
     return svg;
   }
 
-  window.GlowPlanLink = { pack, unpack, unpackShare, shareIntent, text, link, intent, qrSVG, stepsList, fmtMins, MAX };
+  window.GlowPlanLink = { pack, unpack, unpackShare, shareIntent, text, link, intent, store, qrSVG, stepsList, fmtMins, MAX };
 })();

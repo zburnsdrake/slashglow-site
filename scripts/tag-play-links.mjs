@@ -3,8 +3,9 @@
 //   node scripts/tag-play-links.mjs          writes the tags
 //   node scripts/tag-play-links.mjs --check  only checks them (run it after adding a page or a button)
 // Rules (Zach, Dec 30): a tag names a page, never a person. The same for everyone who taps it, nothing random, no ids.
-// The app must never read it (no Install Referrer library). open.html, capture.html and stats.html stay untagged, and
-// so do the links in the home page's JSON-LD, which are for search engines.
+// The app must never read it (no Install Referrer library). capture.html and stats.html stay untagged, and so do the links
+// in the home page's JSON-LD, which are for search engines. open.html says only "shared-plan" or "shared-look", never what's in
+// the link, and still has no visitor counter (Zach, Dec 30). "Open in /Glow" falls back to the same tagged link (assets/planlink.js).
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
@@ -15,9 +16,10 @@ const KIND = {
   'site-places': ['cars', 'media-center', 'holiday', 'build-media-center'],
   'site-planner': ['plan'],
   'site-fixes': ['which-app', 'led-lamp', 'lotus-lantern', 'led-hue', 'banlanx', 'aurelux', 'led-strip-problems'],
+  'site-shared': ['open'],   // shared links; assets/open.js turns shared-plan into shared-look for a look
   'site-guides': ['music-lights', 'music-lights-privacy', 'rgb-vs-rgbic'],
 };
-const UNTAGGED = ['open', 'capture', 'stats'];
+const UNTAGGED = ['capture', 'stats'], NAME = { index: 'home', open: 'shared-plan' };
 const root = new URL('..', import.meta.url).pathname;
 const files = [...readdirSync(root), ...readdirSync(root + 'builds').map(f => 'builds/' + f)].filter(f => f.endsWith('.html'));
 const check = process.argv.includes('--check');
@@ -29,7 +31,7 @@ for (const f of files) {
   const kind = Object.keys(KIND).find(k => KIND[k].includes(page));
   if (!kind && !UNTAGGED.includes(page)) { console.error(`${f}: has a Play link but no kind. Add it to KIND in this script.`); wrong++; continue; }
   // Play's own docs show both ways of writing it, so the link carries both, always with the same two values
-  const name = page === 'index' ? 'home' : page;
+  const name = NAME[page] || page;
   const want = kind ? `${APP}&amp;utm_source=${kind}&amp;utm_campaign=${name}&amp;referrer=utm_source%3D${kind}%26utm_campaign%3D${name}` : APP;
   let n = 0;
   const out = src.replace(/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.orxstrategy\.glow[^"]*"/g, old => { n++; if (old !== `href="${want}"`) wrong += check ? 1 : 0; return `href="${want}"`; });
