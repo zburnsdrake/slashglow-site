@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make LED strip lights react to music from any speaker</title>
+<meta name="description" content="Sync the Bluetooth LED strips you already own to music, a game or a film, using your phone’s microphone. What works, where to put the phone, and what your strip can do.">
+<meta property="og:title" content="Make LED strip lights react to music from any speaker">
+<meta property="og:description" content="Sync the Bluetooth LED strips you already own to music, a game or a film, using your phone’s microphone. What works, where to put the phone, and what your strip can do.">
+<meta property="og:image" content="https://slashglow.com/assets/img/glow-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="/Glow: LED Light Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css?v=3">
+<style>
+body{margin:0;background:#0b0d12;color:#e9ecf3;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:#8ea6ff}a:hover{color:#b8c6ff}
+</style>
+<link rel="canonical" href="https://slashglow.com/music-lights.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="/Glow: LED Light Studio">
+<meta property="og:url" content="https://slashglow.com/music-lights.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<header style="max-width: 1180px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="text-decoration: none; display: flex; align-items: baseline; font-family: Inter, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: -0.5px"><span style="color: #8ea6ff">/</span><span style="color: #f2f4f8">glow</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="media-center.html" style="color: #b7bfd1; text-decoration: none">TV walls &amp; rooms</a>
+<a href="cars.html" style="color: #b7bfd1; text-decoration: none">Cars &amp; trucks</a>
+<a href="holiday.html" style="color: #b7bfd1; text-decoration: none">Holiday lights</a>
+<a href="plan.html" style="color: #b7bfd1; text-decoration: none">Plan your setup</a>
+<a href="community.html" style="color: #b7bfd1; text-decoration: none">Community</a>
+<a href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener" style="background: #8ea6ff; color: #0b0d12; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 12px">Get the beta</a>
+</nav>
+</header>
+<style>
+.fix{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:12px}
+.fix li{counter-increment:f;position:relative;background:#151922;border:1px solid #232a3a;border-radius:16px;padding:18px 20px 18px 62px;color:#a3abbd}
+.fix li::before{content:counter(f);position:absolute;left:18px;top:17px;width:28px;height:28px;border-radius:50%;background:#1f2740;color:#b8c6ff;font-weight:700;font-size:15px;line-height:28px;text-align:center}
+.fix b{color:#f2f4f8}
+.sym{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.sym li{background:#151922;border:1px solid #232a3a;border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:8px 28px}
+.sym h3{margin:0;font-size:20px;color:#f2f4f8}
+.sym p{margin:0;color:#b7bfd1;font-size:16px}
+.sym p+p{margin-top:8px}
+.sym b{color:#f2f4f8}
+.sym .bar{height:12px;border-radius:6px;margin-top:12px;max-width:240px}
+.box{background:#10131a;border:1px solid #2a3142;border-radius:20px;padding:22px}
+.box h2{margin:0 0 10px;font-size:20px;color:#f2f4f8}
+.box p{margin:0;color:#b7bfd1;font-size:16px}
+.box p+p{margin-top:10px}
+@media(max-width:700px){.sym li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="pg">
+<section class="hero2" id="top">
+<div>
+<span class="pill">Open beta on Android · iPhone coming soon</span>
+<h1>Lights that follow the music, whatever is playing it.</h1>
+<p class="lead">You don’t need new lights or a special box. /Glow listens through your phone’s microphone, so it works with a turntable, a TV, a car stereo or a game, and moves the Bluetooth lights you already own.</p>
+<div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener">Get it on Google Play</a><a class="btn ghost" href="which-app.html">Will my lights work?</a></div>
+</div>
+<div class="box"><h2>Three ways to do it</h2>
+<p><b>A microphone in the controller.</b> Cheap, but it hears best where the box is, which is often behind the TV.</p>
+<p><b>A box on the audio or HDMI cable.</b> Precise, but it’s one more thing to buy, and it only follows what’s plugged into it.</p>
+<p><b>Your phone’s microphone.</b> It hears what you hear, from any source. That’s how /Glow does it.</p></div>
+</section>
+
+<section class="band" id="setup"><div class="in">
+<h2 class="big">Set it up in about two minutes.</h2>
+<ol class="fix">
+<li><b>Close the lights’ own app.</b> Most controllers talk to one app at a time.</li>
+<li><b>Connect in /Glow.</b> Go to Settings, Connect a controller, and pick yours.</li>
+<li><b>Press Music and play something.</b> The screen can go off, and the lights keep going.</li>
+<li><b>Put the phone where the sound is clear.</b> A shelf or a coffee table works better than a pocket or a sofa cushion.</li>
+</ol>
+</div></section>
+
+<section class="in">
+<h2 class="big">What it follows.</h2>
+<div class="cards" style="margin-top:22px">
+<div class="card"><h3>The beat</h3><p>Lights land on the beat, or on every other one for something calmer. Music is free, with any mix of brands.</p></div>
+<div class="card"><h3>The song</h3><p>Mood hears each new song and picks a look that fits: calm for the slow ones, big for the bangers. It follows a game’s sound too. Mood is part of Pro.</p></div>
+<div class="card"><h3>The room</h3><p>Tell /Glow where each light sits. Lights up high follow the cymbals, the center follows the voices, and lights down low take the bass.</p></div>
+<div class="card"><h3>Left and right</h3><p>Plug in a two-channel USB microphone and the lights lean toward the side the sound is on. We tested it with two clip-on mics on our own media wall.</p></div>
+</div>
+</section>
+
+<section class="band"><div class="in">
+<div class="two">
+<div><h2 class="big">What your strip can and can’t do.</h2><p class="sub" style="margin:0">The strip decides part of this, not the app.</p></div>
+<ul class="ticks">
+<li><b>One-color strips</b> such as ELK-BLEDOM change color and brightness along their whole length. They look best when you have two or more, each doing its own part.</li>
+<li><b>Pixel strips</b> such as the SP630E follow /Glow in one color at a time too. Some can also run their own moving music effects, fed by what /Glow hears.</li>
+<li><b>Several lights together</b> beat one long one. Even a TV backlight and one lamp make it feel like the room is in on it.</li>
+</ul>
+</div>
+<p style="margin:28px 0 0;color:#a3abbd;max-width:820px"><b style="color:#e9ecf3">Sensitive to flashing lights?</b> Turn on Always gentle in Settings before you start. /Glow’s own looks keep to 3 flashes a second or slower unless you turn that limit off. Some controllers have flashing effects of their own, which /Glow can only dim.</p>
+</div></section>
+<section class="in" id="faq"><div class="faq">
+<h2 class="big">Questions</h2>
+<details class="fold"><summary>Does it record what it hears?</summary><div class="body"><p>No. The sound is analyzed on your phone as it plays. It’s never recorded, stored or sent anywhere.</p></div></details>
+<details class="fold"><summary>Do I need Spotify or any other music service?</summary><div class="body"><p>No. Because it listens to the room, the source doesn’t matter: records, radio, a TV, a live guitar. With Pro, /Glow can also follow your music app, so looks change exactly when the track does.</p></div></details>
+<details class="fold"><summary>Can I use it at a party with people talking?</summary><div class="body"><p>Yes, as long as the music is louder than the talking where the phone sits. Put the phone nearer to a speaker if it seems to follow voices.</p></div></details>
+<details class="fold"><summary>Will it drain my phone?</summary><div class="body"><p>It keeps the microphone and Bluetooth on, so expect it to use battery. For a long evening, plug the phone in, or leave a spare Android phone or tablet by the lights to run them.</p></div></details>
+</div></section>
+
+<section class="in" id="join"><h2 class="big">Try it on your own lights</h2>
+<p class="sub">/Glow is in open beta on Google Play: free to download, no account. Setup takes about two minutes with the lights powered on.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.orxstrategy.glow" rel="noopener">Get it on Google Play</a>
+<p class="fine" style="margin:16px 0 0">On iPhone? <a href="index.html#iphone">Hear when it’s ready</a>. Something not right? <a href="mailto:support@slashglow.com">support@slashglow.com</a></p></section>
+</main>
+<footer style="border-top: 1px solid #1d2230">
+<div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8b93a7">
+<p style="margin: 0"><span style="font-family: Inter, sans-serif; font-weight: 700; color: #e9ecf3"><span style="color: #8ea6ff">/</span>glow</span> · made by ORX Design · slashglow.com</p>
+<p style="margin: 0"><a href="media-center.html" style="color: #8b93a7">TV walls &amp; rooms</a> · <a href="cars.html" style="color: #8b93a7">Cars &amp; trucks</a> · <a href="holiday.html" style="color: #8b93a7">Holiday lights</a> · <a href="plan.html" style="color: #8b93a7">Plan your setup</a> · <a href="community.html" style="color: #8b93a7">Community</a> · <a href="testing.html" style="color: #8b93a7">Tested gear</a> · <a href="privacy.html" style="color: #8b93a7">Privacy</a> · <a href="terms.html" style="color: #8b93a7">Terms</a><br>/Glow is independent and not affiliated with any light, controller or speaker brand.</p>
+</div>
+</footer>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/menu.js?v=2" defer></script>
+<!-- Cloudflare Web Analytics: no cookies, no personal data (see privacy.html). Not on open.html, whose link carries shared looks -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dede2374cf59470e98cf7588ff25a8d3"}'></script>
+</body>
+</html>
