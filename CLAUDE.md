@@ -35,8 +35,8 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
 - Copy is brand-neutral and honest: don't fake unbuilt features; name a controller family's stock app (e.g. SP110E /
   LED Hue) only once that family is Tested; "replace X app" pages wait until it is.
 - Photos: no kids on camera, no TV screen content we don't own, no speaker/TV brand marks, no AI enhancement.
-- Analytics never on open.html. **Play links are tagged by page (Zach and the Review Team, Dec 30):** `node scripts/tag-play-links.mjs` writes them (run it after adding a page or a button, `--check` to verify).
-  A tag names a page, never a person: the same for everyone, no ids, and the app never reads it (don’t add the Install Referrer library). open.html, capture.html and the JSON-LD stay untagged, and privacy.html says all this.
+- Analytics (any script that could read the link) never on open.html. **Play links are tagged by page (Zach and the Review Team, Dec 30):** `node scripts/tag-play-links.mjs` writes them (run it after adding a page or a button, `--check` to verify).
+  A tag names a page, never a person: the same for everyone, no ids, and the app never reads it (don’t add the Install Referrer library). capture.html and the JSON-LD stay untagged. open.html (every shared plan, and every look opened from the gallery or a friend) says only `shared-plan` or `shared-look`, never what’s in the link, and keeps no visitor counter; without /Glow installed, “Open in /Glow” goes to the same tagged Play link (`store` in planlink.js). privacy.html says all this.
   Read them in Play Console → Grow users → Store performance → Listing conversion analysis (traffic source: ads and referrals; UTM source = kind of page, UTM campaign = page). Small numbers show as “Other”.
 - Only the iPhone list still posts to a Google Form (`GLOW_SITE` in `assets/site.js`), with a hidden box and a 3-second rule against bots: up to
   Dec 24 every one of the 27 sign-ups was a bot. Never email that sheet without reading it first. Form questions come from

@@ -23,7 +23,11 @@
   const $ = id => document.getElementById(id), PL = window.GlowPlanLink;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const hp = new URLSearchParams(location.hash.slice(1));
-  if (hp.get('s')) return showShare(hp.get('s'));
+  if (hp.get('s')) {
+    // the Google Play buttons say "a shared look" instead of "a shared plan": two fixed words, nothing from the link
+    document.querySelectorAll('a[href^="https://play.google.com/"]').forEach(a => { a.href = PL.store('site-shared', 'shared-look'); });
+    return showShare(hp.get('s'));
+  }
   const packed = hp.get('p') || '';
   let catalog = { items: [] };
   try { catalog = await (await fetch('catalog.json', { cache: 'no-cache' })).json(); } catch { /* names fall back to ids */ }
