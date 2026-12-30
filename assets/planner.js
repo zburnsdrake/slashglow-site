@@ -74,7 +74,6 @@
         wrap.appendChild(a); any = true;
       }
     }
-    if (!any) wrap.appendChild(el('span', null, 'Link coming soon'));
     return { wrap, any };
   }
 
@@ -87,7 +86,7 @@
     row.appendChild(el('span', 'badge ' + item.status, item.status === 'tested' ? 'Tested' : 'In testing'));
     row.appendChild(el('span', 'iwhy', it.why || item.summary));
     const { wrap, any } = buyLinks(item);
-    row.appendChild(wrap);
+    if (any) row.appendChild(wrap);   // no buy links yet: say nothing
     return { row, any };
   }
   function renderPlan(plan, label) {
