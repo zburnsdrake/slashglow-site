@@ -17,6 +17,9 @@ DNS at GoDaddy). Every push to `main` is live within a minute or two, so work on
   Scripts in `assets/` (`site.js` sign-ups, `planner.js` website planner chat, `community.js` gallery, `testing.js`).
 - **`which-app.html`** (live Dec 29) looks a light up by its Bluetooth name (`assets/which-app.js`, nothing typed leaves the browser). It is the one page that names stock apps of untested families, marked as such (Zach, Dec 29).
   `node scripts/check-names.mjs` checks it against the app's `guessModel` and `TESTED_MODELS`: run it when either changes.
+- **Guides** (live Dec 29): `led-strip-problems.html` (what a strip's fault means), `music-lights.html` (lights that follow any speaker), `aurelux.html` (IOTBT strings). Only from things that happened on Zach's own lights; a few good ones, not many
+  thin ones. Linked from the home page's "Will it work" section, which-app and holiday.
+- **Flashing lights is a real difference (Zach, Dec 29):** /Glow limits its own looks to 3 flashes a second from the start; others only warn. Say what it does, never "safe" or anything medical, and always that controllers' own effects can only be dimmed.
 - **Stock app pages** (`lotus-lantern.html` first, Dec 26; `led-hue.html`, `banlanx.html`, `led-lamp.html` Dec 29; keep the cost answer the same on all four): one per stock app whose controller family is Tested. Real troubleshooting first, /Glow second;
   say what it can’t do; mark untested names as such; "not affiliated" in the questions. Not in the menu: linked from the lists that name the app.
 - `catalog.json` and `planner.json` are copies from the **private** repo zburnsdrake/slashglow-planner (which also
