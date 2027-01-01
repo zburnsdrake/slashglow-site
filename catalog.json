@@ -70,6 +70,18 @@
       "store": null
     },
     {
+      "id": "melk-oc21",
+      "name": "MELK-OC21 Bluetooth strip kit (duoCo StripX app)",
+      "kind": "controller",
+      "places": ["tv", "desk", "shelf"],
+      "status": "tested",
+      "controller": "MELK-OC21",
+      "summary": "A USB-powered strip sold as a TV backlight, with its controller built in. /Glow shows one color at a time on it; its own rainbow patterns stay on its remote and app. Needs /Glow 0.1.335 or newer.",
+      "plan": false,
+      "amazon": null,
+      "store": null
+    },
+    {
       "id": "ws2812b-5v",
       "name": "WS2812B 5V addressable LED strip",
       "kind": "strip",
