@@ -15,7 +15,7 @@ const KIND = {
   'site-main': ['index', 'community', 'testing'],
   'site-places': ['cars', 'media-center', 'holiday', 'build-media-center'],
   'site-planner': ['plan'],
-  'site-fixes': ['which-app', 'led-lamp', 'lotus-lantern', 'led-hue', 'banlanx', 'aurelux', 'led-strip-problems'],
+  'site-fixes': ['which-app', 'led-lamp', 'lotus-lantern', 'duoco-stripx', 'led-hue', 'banlanx', 'aurelux', 'led-strip-problems'],
   'site-shared': ['open'],   // shared links; assets/open.js turns shared-plan into shared-look for a look
   'site-guides': ['music-lights', 'music-lights-privacy', 'rgb-vs-rgbic'],
 };
